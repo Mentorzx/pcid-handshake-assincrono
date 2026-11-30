@@ -30,4 +30,4 @@ layouts e relatórios em `build/physical/`.
 
 - Alex Lira
 - Alisson Vasconcellos
-- Igor
+- Igor Gomes

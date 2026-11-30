@@ -4,7 +4,7 @@ subtitle: Universidade Federal da Bahia · ENGG56 · 2026.2
 author:
   - Alex Lira
   - Alisson Vasconcellos
-  - Igor
+  - Igor Gomes
 lang: pt-BR
 papersize: a4
 geometry: margin=23mm
