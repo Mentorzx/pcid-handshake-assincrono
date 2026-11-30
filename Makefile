@@ -28,9 +28,17 @@ sim: $(SIM)
 
 synth:
 	mkdir -p "$(BUILD)"
-	$(YOSYS) -Q -T -l "$(BUILD)/yosys.log" -p 'read_verilog -sv $(RTL); hierarchy -check -top asic_handshake; synth -top asic_handshake; check -assert; tee -o $(BUILD)/yosys-stat.txt stat -top asic_handshake; tee -o $(BUILD)/yosys-stat.json stat -json -top asic_handshake; write_verilog -noattr $(BUILD)/asic_handshake_generic.v; write_json $(BUILD)/asic_handshake_generic.json' > /dev/null
+	$(YOSYS) -Q -T -l "$(BUILD)/yosys.log" \
+		-p 'read_verilog -sv $(RTL); hierarchy -check -top asic_handshake' \
+		-p 'synth -top asic_handshake; check -assert' \
+		-p 'tee -o $(BUILD)/yosys-stat.txt stat -top asic_handshake' \
+		-p 'tee -o $(BUILD)/yosys-stat.json stat -json -top asic_handshake' \
+		-p 'write_verilog -noattr $(BUILD)/asic_handshake_generic.v' \
+		-p 'write_json $(BUILD)/asic_handshake_generic.json' > /dev/null
 	cat "$(BUILD)/yosys-stat.txt"
 
 physical:
 	test -f "physical/$(PLATFORM).mk"
-	$(MAKE) -C "$(ORFS_FLOW_HOME)" DESIGN_CONFIG="$(abspath physical/$(PLATFORM).mk)" WORK_HOME="$(abspath $(BUILD)/physical)" NUM_CORES="$(NUM_CORES)" finish
+	$(MAKE) -C "$(ORFS_FLOW_HOME)" \
+		DESIGN_CONFIG="$(abspath physical/$(PLATFORM).mk)" \
+		WORK_HOME="$(abspath $(BUILD)/physical)" NUM_CORES="$(NUM_CORES)" finish

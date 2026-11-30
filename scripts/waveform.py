@@ -193,8 +193,10 @@ def build_panels(trace: Trace) -> dict[str, Panel]:
     signals = trace.signals
     clock_a = signals["CLK_A"].edges("1")
     clock_b = signals["CLK_B"].edges("1")
-    period_a = clock_a[1] - clock_a[0] if len(clock_a) >= 2 else round(10 / trace.ns_per_tick)
-    period_b = clock_b[1] - clock_b[0] if len(clock_b) >= 2 else round(14 / trace.ns_per_tick)
+    if len(clock_a) < 2 or len(clock_b) < 2:
+        raise ValueError("o VCD precisa de pelo menos duas bordas de subida em cada clock")
+    period_a = clock_a[1] - clock_a[0]
+    period_b = clock_b[1] - clock_b[0]
     reset_falls = signals["RESET"].edges("0")
     reset_rises = signals["RESET"].edges("1")
     done_rises = signals["OUT_DONE"].edges("1")
