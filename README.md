@@ -3,6 +3,12 @@
 Trabalho de Projeto de Circuitos Integrados Digitais (PCID, ENGG56) da UFBA,
 com o professor Wagner Luiz Alves de Oliveira, no semestre 2026.2.
 
+## Integrantes
+
+- Alex Lira
+- Alisson Vasconcellos
+- Igor
+
 O circuito recebe 16 palavras de 16 bits no domínio de `CLK_A` e as entrega
 na mesma ordem no domínio de `CLK_B`. A transferência usa um handshake
 REQ/ACK de quatro fases. Cada sinal de controle passa por dois estágios de
