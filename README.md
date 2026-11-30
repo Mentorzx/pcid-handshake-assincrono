@@ -11,6 +11,10 @@ o barramento estável ao longo das quatro fases e aceita um bloco por reset.
 O [relatório técnico](docs/relatorio.pdf) documenta os testes e compara os
 layouts Nangate45 e Sky130HD.
 
+O [enunciado do trabalho](docs/enunciado/ENGG56%20-%20Trabalho%202026-2.pdf) e o
+[guia de utilização da VM](docs/enunciado/Guia%20de%20Utiliza%C3%A7%C3%A3o.pdf)
+fornecidos pelo professor estão em `docs/enunciado/`.
+
 ## Execução na VM da disciplina
 
 Execute na raiz do projeto, dentro da VM.
