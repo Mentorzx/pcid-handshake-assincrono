@@ -1,0 +1,70 @@
+OpenROAD 26Q4-518-gbc739caf43 
+Features included (+) or not (-): -GPU +GUI -Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+read_liberty /tmp/engg56-physical-check/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+read_db /tmp/engg56-physical-check/work/results/nangate45/asic_handshake/base/6_1_fill.odb
+read_sdc /tmp/engg56-physical-check/work/results/nangate45/asic_handshake/base/6_1_fill.sdc
+source /tmp/engg56-physical-check/flow/platforms/nangate45/setRC.tcl
+write_db /tmp/engg56-physical-check/work/results/nangate45/asic_handshake/base/6_final.odb
+write_sdc -no_timestamp /tmp/engg56-physical-check/work/results/nangate45/asic_handshake/base/6_final.sdc
+Deleted 0 routing obstructions
+Elapsed time: 0:00.28[h:]min:sec. CPU time: user 0.27 sys 0.02 (103%). Peak memory: 27472KB.
+Global output passed lec test
+[INFO RCX-0431] Defined process_corner X with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner X
+[INFO RCX-0435] Reading extraction model file /tmp/engg56-physical-check/flow/platforms/nangate45/rcx_patterns.rules ...
+[INFO RCX-0436] RC segment generation asic_handshake (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 8383 rc segments
+[INFO RCX-0439] Coupling Cap extraction asic_handshake ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 49% of 12422 wires extracted
+[INFO RCX-0442] 100% of 12422 wires extracted
+[INFO RCX-0045] Extract 2545 nets, 10374 rsegs, 10374 caps, 17088 ccs
+[INFO RCX-0443] 2545 nets finished
+[INFO PSM-0040] All shapes on net VDD are connected.
+########## IR report #################
+Net              : VDD
+Corner           : default
+Total power      : 6.80e-04 W
+Supply voltage   : 1.10e+00 V
+Worstcase voltage: 1.10e+00 V
+Average voltage  : 1.10e+00 V
+Average IR drop  : 3.01e-04 V
+Worstcase IR drop: 5.51e-04 V
+Percentage drop  : 0.05 %
+######################################
+[INFO PSM-0040] All shapes on net VSS are connected.
+########## IR report #################
+Net              : VSS
+Corner           : default
+Total power      : 6.80e-04 W
+Supply voltage   : 0.00e+00 V
+Worstcase voltage: 4.19e-04 V
+Average voltage  : 2.06e-04 V
+Average IR drop  : 2.06e-04 V
+Worstcase IR drop: 4.19e-04 V
+Percentage drop  : 0.04 %
+######################################
+Cell type report:                       Count       Area
+  Fill cell                              3553   11315.64
+  Tap cell                                228      60.65
+  Clock buffer                            132     154.28
+  Timing Repair Buffer                     68      57.99
+  Inverter                                 29      15.43
+  Clock inverter                           20      11.70
+  Sequential cell                         565    2597.76
+  Multi-Input combinational cell         1194    2077.19
+  Total                                  5789   16290.64
+Report metrics stage 6, finish...
+
+==========================================================================
+finish report_design_area
+--------------------------------------------------------------------------
+Design area 4975 um^2 31% utilization.
+source /workspace/asicvirtualmachine/physical/report_cdc.tcl
+Elapsed time: 0:04.77[h:]min:sec. CPU time: user 4.28 sys 0.63 (102%). Peak memory: 215996KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+6_report                             0        0     1.04       26 N/A

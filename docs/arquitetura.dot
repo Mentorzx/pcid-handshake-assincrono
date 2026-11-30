@@ -1,0 +1,63 @@
+digraph arquitetura {
+    graph [layout=neato, bgcolor="white", outputorder=edgesfirst,
+           splines=line, dpi=160, margin=0.12, pad=0.12];
+    node [shape=box, style="rounded,filled", fontname="DejaVu Sans",
+          fontsize=14, penwidth=1.2, color="#597289", fontcolor="#17243a",
+          fillcolor="#f4f7fb", margin="0.17,0.10", pin=true];
+    edge [color="#52677c", penwidth=1.3, arrowsize=0.63];
+
+    clk_a [label="CLK_A", pos="0,6.15!", fillcolor="#e7f0fb", color="#35659c"];
+    clk_b [label="CLK_B", pos="7.6,6.15!", fillcolor="#e6f5f0", color="#287965"];
+    reset [label="RESET\nativo alto", pos="3.8,6.15!"];
+
+    reset_a [label="Reset local A\n2 estágios", pos="1.85,5.15!",
+             fillcolor="#e7f0fb", color="#35659c"];
+    reset_b [label="Reset local B\n2 estágios", pos="5.75,5.15!",
+             fillcolor="#e6f5f0", color="#287965"];
+
+    sender [label="Sender · domínio A\nFSM e índices\nBanco de 16 × 16 bits\nRegistrador payload", pos="0,3.25!",
+            width=2.64, height=2, fillcolor="#e7f0fb", color="#35659c"];
+    receiver [label="Receiver · domínio B\nFSM e índices\nBanco de 16 × 16 bits\nSeleção da saída", pos="7.6,3.25!",
+              width=2.64, height=2, fillcolor="#e6f5f0", color="#287965"];
+
+    req [label="Sincronizador REQ\n2 estágios em CLK_B", pos="3.8,4.0!",
+         fillcolor="#e6f5f0", color="#287965"];
+    ack [label="Sincronizador ACK\n2 estágios em CLK_A", pos="3.8,2.5!",
+         fillcolor="#e7f0fb", color="#35659c"];
+
+    source [label="Fonte externa", pos="0,0.15!"];
+    sink [label="Consumidor externo", pos="7.6,0.15!"];
+
+    reset -> reset_a;
+    reset -> reset_b;
+    clk_a -> reset_a;
+    clk_b -> reset_b;
+    clk_a -> sender:nw;
+    clk_b -> receiver:ne;
+    reset_a -> sender:n;
+    reset_b -> receiver:n;
+
+    sender:ne -> req:w;
+    req:e -> receiver:nw;
+    receiver:sw -> ack:e;
+    ack:w -> sender:se;
+    sender:e -> receiver:w [color="#5b4285", penwidth=2.05];
+
+    source:nw -> sender:sw;
+    sender:s -> source:ne;
+    sink:nw -> receiver:s;
+    receiver:se -> sink:ne;
+
+    node [shape=plaintext, style="", width=0, height=0, margin=0, fontsize=12];
+    reset_a_port [label="reset_a", pos="1.68,4.73!"];
+    reset_b_port [label="reset_b", pos="5.92,4.73!"];
+    req_port [label="REQ", pos="1.92,4.40!"];
+    req_b_port [label="req_b", pos="5.68,4.40!"];
+    ack_a_port [label="ack_a", pos="1.92,2.63!"];
+    ack_port [label="ACK", pos="5.68,2.63!"];
+    payload_port [label="cdc_data[15:0]", pos="3.8,3.44!", fontcolor="#5b4285"];
+    input_port [label="DATA_IN [15:0]\nIN_VALID", pos="-1.99,1.55!"];
+    in_ready_port [label="IN_READY", pos="1.02,1.43!"];
+    out_ready_port [label="OUT_READY", pos="6.38,1.43!"];
+    output_port [label="DATA_OUT [15:0]\nOUT_VALID\nRX_DONE\nOUT_DONE", pos="8.02,1.28!"];
+}

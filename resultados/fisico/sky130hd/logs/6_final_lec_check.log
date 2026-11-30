@@ -1,0 +1,109 @@
+[2026-11-29 21:11:44.637] [miter_logger] [info] MiterStrategy::run starting
+[2026-11-29 21:11:44.637] [miter_logger] [info] Collecting POs for design 0: asic_handshake
+
+[2026-11-29 21:11:44.644] [miter_logger] [info] Collected 588 PIs for design 0
+
+[2026-11-29 21:11:44.644] [miter_logger] [info] Collected 1715 POs for design 0
+
+[2026-11-29 21:11:44.644] [miter_logger] [info] design 0 PI summary by model/term (588 total terminals, 11 unique rows):
+| Model                     | Term      | Count |
+|---------------------------|-----------|-------|
+| sky130_fd_sc_hd__edfxtp_1 | Q         |   512 |
+| sky130_fd_sc_hd__dfrtp_1  | Q         |    47 |
+| asic_handshake            | DATA_IN   |    16 |
+| sky130_fd_sc_hd__dfstp_2  | Q         |     6 |
+| asic_handshake            | CLK_A     |     1 |
+| asic_handshake            | CLK_B     |     1 |
+| asic_handshake            | IN_VALID  |     1 |
+| asic_handshake            | OUT_READY |     1 |
+| asic_handshake            | RESET     |     1 |
+| sky130_fd_sc_hd__conb_1   | HI        |     1 |
+| sky130_fd_sc_hd__conb_1   | LO        |     1 |
+
+[2026-11-29 21:11:44.644] [miter_logger] [info] design 0 PO summary by model/term (1715 total terminals, 14 unique rows):
+| Model                     | Term      | Count |
+|---------------------------|-----------|-------|
+| sky130_fd_sc_hd__edfxtp_1 | CLK       |   512 |
+| sky130_fd_sc_hd__edfxtp_1 | D         |   512 |
+| sky130_fd_sc_hd__edfxtp_1 | DE        |   512 |
+| sky130_fd_sc_hd__dfrtp_1  | CLK       |    47 |
+| sky130_fd_sc_hd__dfrtp_1  | D         |    47 |
+| sky130_fd_sc_hd__dfrtp_1  | RESET_B   |    47 |
+| asic_handshake            | DATA_OUT  |    16 |
+| sky130_fd_sc_hd__dfstp_2  | CLK       |     6 |
+| sky130_fd_sc_hd__dfstp_2  | D         |     6 |
+| sky130_fd_sc_hd__dfstp_2  | SET_B     |     6 |
+| asic_handshake            | IN_READY  |     1 |
+| asic_handshake            | OUT_DONE  |     1 |
+| asic_handshake            | OUT_VALID |     1 |
+| asic_handshake            | RX_DONE   |     1 |
+
+[2026-11-29 21:11:44.644] [miter_logger] [info] Collecting POs for design 1: asic_handshake
+
+[2026-11-29 21:11:44.648] [miter_logger] [info] size of common inputs: 586
+[2026-11-29 21:11:44.648] [miter_logger] [info] size of diff0 inputs: 0
+[2026-11-29 21:11:44.648] [miter_logger] [info] size of diff1 inputs: 0
+[2026-11-29 21:11:44.648] [miter_logger] [info] Collected 590 PIs for design 1
+
+[2026-11-29 21:11:44.648] [miter_logger] [info] Collected 1715 POs for design 1
+
+[2026-11-29 21:11:44.648] [miter_logger] [info] design 1 PI summary by model/term (590 total terminals, 12 unique rows):
+| Model                     | Term      | Count |
+|---------------------------|-----------|-------|
+| sky130_fd_sc_hd__edfxtp_1 | Q         |   512 |
+| sky130_fd_sc_hd__dfrtp_1  | Q         |    45 |
+| asic_handshake            | DATA_IN   |    16 |
+| sky130_fd_sc_hd__dfstp_2  | Q         |     6 |
+| sky130_fd_sc_hd__conb_1   | HI        |     2 |
+| sky130_fd_sc_hd__conb_1   | LO        |     2 |
+| sky130_fd_sc_hd__dfrtp_2  | Q         |     2 |
+| asic_handshake            | CLK_A     |     1 |
+| asic_handshake            | CLK_B     |     1 |
+| asic_handshake            | IN_VALID  |     1 |
+| asic_handshake            | OUT_READY |     1 |
+| asic_handshake            | RESET     |     1 |
+
+[2026-11-29 21:11:44.648] [miter_logger] [info] design 1 PO summary by model/term (1715 total terminals, 17 unique rows):
+| Model                     | Term      | Count |
+|---------------------------|-----------|-------|
+| sky130_fd_sc_hd__edfxtp_1 | CLK       |   512 |
+| sky130_fd_sc_hd__edfxtp_1 | D         |   512 |
+| sky130_fd_sc_hd__edfxtp_1 | DE        |   512 |
+| sky130_fd_sc_hd__dfrtp_1  | CLK       |    45 |
+| sky130_fd_sc_hd__dfrtp_1  | D         |    45 |
+| sky130_fd_sc_hd__dfrtp_1  | RESET_B   |    45 |
+| asic_handshake            | DATA_OUT  |    16 |
+| sky130_fd_sc_hd__dfstp_2  | CLK       |     6 |
+| sky130_fd_sc_hd__dfstp_2  | D         |     6 |
+| sky130_fd_sc_hd__dfstp_2  | SET_B     |     6 |
+| sky130_fd_sc_hd__dfrtp_2  | CLK       |     2 |
+| sky130_fd_sc_hd__dfrtp_2  | D         |     2 |
+| sky130_fd_sc_hd__dfrtp_2  | RESET_B   |     2 |
+| asic_handshake            | IN_READY  |     1 |
+| asic_handshake            | OUT_DONE  |     1 |
+| asic_handshake            | OUT_VALID |     1 |
+| asic_handshake            | RX_DONE   |     1 |
+
+[2026-11-29 21:11:44.648] [miter_logger] [info] normalizeInputs: starting
+[2026-11-29 21:11:44.649] [miter_logger] [info] diff0 input: 2158.183.0.
+[2026-11-29 21:11:44.649] [miter_logger] [info] diff0 input: 2158.182.0.
+[2026-11-29 21:11:44.649] [miter_logger] [info] diff1 input: 3016.183.0.
+[2026-11-29 21:11:44.649] [miter_logger] [info] diff1 input: 3016.182.0.
+[2026-11-29 21:11:44.649] [miter_logger] [info] diff1 input: 3017.182.0.
+[2026-11-29 21:11:44.649] [miter_logger] [info] diff1 input: 3017.183.0.
+[2026-11-29 21:11:44.649] [miter_logger] [info] size of common inputs: 586
+[2026-11-29 21:11:44.649] [miter_logger] [info] size of diff0 inputs: 2
+[2026-11-29 21:11:44.649] [miter_logger] [info] size of diff1 inputs: 4
+[2026-11-29 21:11:44.649] [miter_logger] [info] normalizeOutputs: starting
+[2026-11-29 21:11:44.650] [miter_logger] [info] size of common outputs: 1715
+[2026-11-29 21:11:44.650] [miter_logger] [info] size of diff0 outputs: 0
+[2026-11-29 21:11:44.650] [miter_logger] [info] size of diff1 outputs: 0
+[2026-11-29 21:11:44.650] [miter_logger] [info] size of PIs in circuit 0: 588
+[2026-11-29 21:11:44.650] [miter_logger] [info] size of PIs in circuit 1: 590
+[2026-11-29 21:11:44.650] [miter_logger] [info] size of POs in circuit 0: 1715
+[2026-11-29 21:11:44.650] [miter_logger] [info] size of POs in circuit 1: 1715
+[2026-11-29 21:11:44.669] [miter_logger] [info] Building miter expression
+[2026-11-29 21:11:44.669] [miter_logger] [info] Finished building miter expression
+[2026-11-29 21:11:44.669] [miter_logger] [info] Starting solver
+[2026-11-29 21:11:44.669] [miter_logger] [info] SAT solver finished: UNSAT
+[2026-11-29 21:11:44.669] [miter_logger] [info] Circuits are IDENTICAL

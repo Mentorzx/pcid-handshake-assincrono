@@ -1,0 +1,1014 @@
+
+==========================================================================
+finish report_tns
+--------------------------------------------------------------------------
+tns max 0.00
+
+==========================================================================
+finish report_wns
+--------------------------------------------------------------------------
+wns max 0.00
+
+==========================================================================
+finish report_worst_slack
+--------------------------------------------------------------------------
+worst slack max 8.69
+
+==========================================================================
+finish report_clock_min_period
+--------------------------------------------------------------------------
+CLK_A period_min = 1.31 fmax = 761.76
+CLK_B period_min = 1.84 fmax = 542.97
+
+==========================================================================
+finish report_clock_skew
+--------------------------------------------------------------------------
+Clock CLK_A
+   0.13 source latency u_sender.words[3][11]$_DFFE_PP_/CK ^
+  -0.13 target latency u_sender.payload[11]$_DFFE_PP0P_/CK ^
+   0.00 CRPR
+--------------
+   0.00 setup skew
+
+Clock CLK_B
+   0.13 source latency u_receiver.receive_index[0]$_DFFE_PP0P_/CK ^
+  -0.12 target latency u_receiver.words[13][1]$_DFFE_PP_/CK ^
+   0.00 CRPR
+--------------
+   0.00 setup skew
+
+
+==========================================================================
+finish report_checks -path_delay min
+--------------------------------------------------------------------------
+Startpoint: u_reset_b.second_stage$_DFF_PP1_
+            (rising edge-triggered flip-flop clocked by CLK_B)
+Endpoint: u_receiver.receive_index[1]$_DFFE_PP0P_
+          (removal check against rising-edge clock CLK_B)
+Path Group: asynchronous
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock CLK_B (rise edge)
+                          0.00    0.00   clock source latency
+     1    8.10    0.00    0.00    0.00 ^ CLK_B (in)
+                                         CLK_B (net)
+                  0.00    0.00    0.00 ^ clkbuf_0_CLK_B/A (CLKBUF_X3)
+     4   14.54    0.01    0.04    0.04 ^ clkbuf_0_CLK_B/Z (CLKBUF_X3)
+                                         clknet_0_CLK_B (net)
+                  0.01    0.00    0.04 ^ clkbuf_2_0__f_CLK_B/A (CLKBUF_X3)
+    10   23.58    0.02    0.05    0.09 ^ clkbuf_2_0__f_CLK_B/Z (CLKBUF_X3)
+                                         clknet_2_0__leaf_CLK_B (net)
+                  0.02    0.00    0.09 ^ clkbuf_leaf_33_CLK_B/A (CLKBUF_X3)
+     8   10.29    0.01    0.04    0.13 ^ clkbuf_leaf_33_CLK_B/Z (CLKBUF_X3)
+                                         clknet_leaf_33_CLK_B (net)
+                  0.01    0.00    0.13 ^ u_reset_b.second_stage$_DFF_PP1_/CK (DFFS_X1)
+     4    7.71    0.02    0.09    0.21 ^ u_reset_b.second_stage$_DFF_PP1_/QN (DFFS_X1)
+                                         _0004_ (net)
+                  0.02    0.00    0.21 ^ hold96/A (CLKBUF_X1)
+     1    0.97    0.01    0.03    0.24 ^ hold96/Z (CLKBUF_X1)
+                                         net95 (net)
+                  0.01    0.00    0.24 ^ hold94/A (CLKBUF_X1)
+     1    1.29    0.01    0.03    0.27 ^ hold94/Z (CLKBUF_X1)
+                                         net93 (net)
+                  0.01    0.00    0.27 ^ hold93/A (CLKBUF_X1)
+     2    2.66    0.01    0.03    0.30 ^ hold93/Z (CLKBUF_X1)
+                                         net92 (net)
+                  0.01    0.00    0.30 ^ hold95/A (CLKBUF_X1)
+    15   32.53    0.07    0.10    0.41 ^ hold95/Z (CLKBUF_X1)
+                                         net94 (net)
+                  0.07    0.00    0.41 ^ u_receiver.receive_index[1]$_DFFE_PP0P_/RN (DFFR_X1)
+                                  0.41   data arrival time
+
+                          0.00    0.00   clock CLK_B (rise edge)
+                          0.00    0.00   clock source latency
+     1    8.10    0.00    0.00    0.00 ^ CLK_B (in)
+                                         CLK_B (net)
+                  0.00    0.00    0.00 ^ clkbuf_0_CLK_B/A (CLKBUF_X3)
+     4   14.54    0.01    0.04    0.04 ^ clkbuf_0_CLK_B/Z (CLKBUF_X3)
+                                         clknet_0_CLK_B (net)
+                  0.01    0.00    0.04 ^ clkbuf_2_0__f_CLK_B/A (CLKBUF_X3)
+    10   23.58    0.02    0.05    0.09 ^ clkbuf_2_0__f_CLK_B/Z (CLKBUF_X3)
+                                         clknet_2_0__leaf_CLK_B (net)
+                  0.02    0.00    0.09 ^ clkbuf_leaf_32_CLK_B/A (CLKBUF_X3)
+     9   11.62    0.01    0.04    0.13 ^ clkbuf_leaf_32_CLK_B/Z (CLKBUF_X3)
+                                         clknet_leaf_32_CLK_B (net)
+                  0.01    0.00    0.13 ^ u_receiver.receive_index[1]$_DFFE_PP0P_/CK (DFFR_X1)
+                          0.00    0.13   clock reconvergence pessimism
+                          0.28    0.40   library removal time
+                                  0.40   data required time
+-----------------------------------------------------------------------------
+                                  0.40   data required time
+                                 -0.41   data arrival time
+-----------------------------------------------------------------------------
+                                  0.00   slack (MET)
+
+
+Startpoint: IN_VALID (input port clocked by CLK_A)
+Endpoint: u_sender.state[3]$_DFF_PP0_
+          (rising edge-triggered flip-flop clocked by CLK_A)
+Path Group: CLK_A
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock CLK_A (rise edge)
+                          0.00    0.00   clock network delay (propagated)
+                          0.10    0.10 v input external delay
+     1    2.40    0.00    0.00    0.10 v IN_VALID (in)
+                                         IN_VALID (net)
+                  0.00    0.00    0.10 v input19/A (BUF_X1)
+     3    4.66    0.01    0.03    0.13 v input19/Z (BUF_X1)
+                                         net18 (net)
+                  0.01    0.00    0.13 v _3175_/A1 (NAND3_X1)
+     2    4.18    0.01    0.02    0.15 ^ _3175_/ZN (NAND3_X1)
+                                         _1259_ (net)
+                  0.01    0.00    0.15 ^ _3179_/A2 (OAI22_X1)
+     1    1.39    0.01    0.01    0.16 v _3179_/ZN (OAI22_X1)
+                                         _0042_ (net)
+                  0.01    0.00    0.16 v u_sender.state[3]$_DFF_PP0_/D (DFFR_X1)
+                                  0.16   data arrival time
+
+                          0.00    0.00   clock CLK_A (rise edge)
+                          0.00    0.00   clock source latency
+     1    8.57    0.00    0.00    0.00 ^ CLK_A (in)
+                                         CLK_A (net)
+                  0.00    0.00    0.00 ^ clkbuf_0_CLK_A/A (CLKBUF_X3)
+     4   13.23    0.01    0.03    0.04 ^ clkbuf_0_CLK_A/Z (CLKBUF_X3)
+                                         clknet_0_CLK_A (net)
+                  0.01    0.00    0.04 ^ clkbuf_2_1__f_CLK_A/A (CLKBUF_X3)
+    11   27.62    0.02    0.05    0.09 ^ clkbuf_2_1__f_CLK_A/Z (CLKBUF_X3)
+                                         clknet_2_1__leaf_CLK_A (net)
+                  0.02    0.00    0.09 ^ clkbuf_leaf_34_CLK_A/A (CLKBUF_X3)
+     7   11.83    0.01    0.04    0.13 ^ clkbuf_leaf_34_CLK_A/Z (CLKBUF_X3)
+                                         clknet_leaf_34_CLK_A (net)
+                  0.01    0.00    0.13 ^ u_sender.state[3]$_DFF_PP0_/CK (DFFR_X1)
+                          0.00    0.13   clock reconvergence pessimism
+                          0.01    0.14   library hold time
+                                  0.14   data required time
+-----------------------------------------------------------------------------
+                                  0.14   data required time
+                                 -0.16   data arrival time
+-----------------------------------------------------------------------------
+                                  0.03   slack (MET)
+
+
+Startpoint: OUT_READY (input port clocked by CLK_B)
+Endpoint: u_receiver.out_done$_DFFE_PP0P_
+          (rising edge-triggered flip-flop clocked by CLK_B)
+Path Group: CLK_B
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock CLK_B (rise edge)
+                          0.00    0.00   clock network delay (propagated)
+                          0.10    0.10 v input external delay
+     1    1.88    0.00    0.00    0.10 v OUT_READY (in)
+                                         OUT_READY (net)
+                  0.00    0.00    0.10 v input20/A (BUF_X1)
+     2    4.01    0.01    0.03    0.13 v input20/Z (BUF_X1)
+                                         net19 (net)
+                  0.01    0.00    0.13 v _1965_/A1 (NAND2_X1)
+     2    3.94    0.01    0.02    0.15 ^ _1965_/ZN (NAND2_X1)
+                                         _0605_ (net)
+                  0.01    0.00    0.15 ^ _2339_/B2 (OAI21_X1)
+     1    1.31    0.01    0.02    0.16 v _2339_/ZN (OAI21_X1)
+                                         _0589_ (net)
+                  0.01    0.00    0.16 v u_receiver.out_done$_DFFE_PP0P_/D (DFFR_X1)
+                                  0.16   data arrival time
+
+                          0.00    0.00   clock CLK_B (rise edge)
+                          0.00    0.00   clock source latency
+     1    8.10    0.00    0.00    0.00 ^ CLK_B (in)
+                                         CLK_B (net)
+                  0.00    0.00    0.00 ^ clkbuf_0_CLK_B/A (CLKBUF_X3)
+     4   14.54    0.01    0.04    0.04 ^ clkbuf_0_CLK_B/Z (CLKBUF_X3)
+                                         clknet_0_CLK_B (net)
+                  0.01    0.00    0.04 ^ clkbuf_2_0__f_CLK_B/A (CLKBUF_X3)
+    10   23.58    0.02    0.05    0.09 ^ clkbuf_2_0__f_CLK_B/Z (CLKBUF_X3)
+                                         clknet_2_0__leaf_CLK_B (net)
+                  0.02    0.00    0.09 ^ clkbuf_leaf_32_CLK_B/A (CLKBUF_X3)
+     9   11.62    0.01    0.04    0.13 ^ clkbuf_leaf_32_CLK_B/Z (CLKBUF_X3)
+                                         clknet_leaf_32_CLK_B (net)
+                  0.01    0.00    0.13 ^ u_receiver.out_done$_DFFE_PP0P_/CK (DFFR_X1)
+                          0.00    0.13   clock reconvergence pessimism
+                          0.01    0.13   library hold time
+                                  0.13   data required time
+-----------------------------------------------------------------------------
+                                  0.13   data required time
+                                 -0.16   data arrival time
+-----------------------------------------------------------------------------
+                                  0.03   slack (MET)
+
+
+
+==========================================================================
+finish report_checks -path_delay max
+--------------------------------------------------------------------------
+Startpoint: u_reset_a.second_stage$_DFF_PP1_
+            (rising edge-triggered flip-flop clocked by CLK_A)
+Endpoint: u_sender.payload[11]$_DFFE_PP0P_
+          (recovery check against rising-edge clock CLK_A)
+Path Group: asynchronous
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock CLK_A (rise edge)
+                          0.00    0.00   clock source latency
+     1    8.57    0.00    0.00    0.00 ^ CLK_A (in)
+                                         CLK_A (net)
+                  0.00    0.00    0.00 ^ clkbuf_0_CLK_A/A (CLKBUF_X3)
+     4   13.23    0.01    0.03    0.04 ^ clkbuf_0_CLK_A/Z (CLKBUF_X3)
+                                         clknet_0_CLK_A (net)
+                  0.01    0.00    0.04 ^ clkbuf_2_1__f_CLK_A/A (CLKBUF_X3)
+    11   27.62    0.02    0.05    0.09 ^ clkbuf_2_1__f_CLK_A/Z (CLKBUF_X3)
+                                         clknet_2_1__leaf_CLK_A (net)
+                  0.02    0.00    0.09 ^ clkbuf_leaf_33_CLK_A/A (CLKBUF_X3)
+     8   10.18    0.01    0.04    0.13 ^ clkbuf_leaf_33_CLK_A/Z (CLKBUF_X3)
+                                         clknet_leaf_33_CLK_A (net)
+                  0.01    0.00    0.13 ^ u_reset_a.second_stage$_DFF_PP1_/CK (DFFS_X1)
+     3    5.53    0.02    0.08    0.21 ^ u_reset_a.second_stage$_DFF_PP1_/QN (DFFS_X1)
+                                         _0005_ (net)
+                  0.02    0.00    0.21 ^ hold99/A (CLKBUF_X1)
+     1    0.92    0.01    0.03    0.24 ^ hold99/Z (CLKBUF_X1)
+                                         net98 (net)
+                  0.01    0.00    0.24 ^ hold97/A (CLKBUF_X1)
+     1    0.94    0.01    0.03    0.26 ^ hold97/Z (CLKBUF_X1)
+                                         net96 (net)
+                  0.01    0.00    0.26 ^ hold91/A (CLKBUF_X1)
+     1    1.09    0.01    0.03    0.29 ^ hold91/Z (CLKBUF_X1)
+                                         net90 (net)
+                  0.01    0.00    0.29 ^ hold98/A (CLKBUF_X1)
+     2    3.13    0.01    0.03    0.32 ^ hold98/Z (CLKBUF_X1)
+                                         net97 (net)
+                  0.01    0.00    0.32 ^ hold90/A (CLKBUF_X1)
+     1    1.10    0.01    0.03    0.35 ^ hold90/Z (CLKBUF_X1)
+                                         net89 (net)
+                  0.01    0.00    0.35 ^ hold92/A (CLKBUF_X1)
+    13   35.02    0.08    0.10    0.46 ^ hold92/Z (CLKBUF_X1)
+                                         net91 (net)
+                  0.08    0.01    0.46 ^ u_sender.payload[11]$_DFFE_PP0P_/RN (DFFR_X1)
+                                  0.46   data arrival time
+
+                         10.00   10.00   clock CLK_A (rise edge)
+                          0.00   10.00   clock source latency
+     1    8.57    0.00    0.00   10.00 ^ CLK_A (in)
+                                         CLK_A (net)
+                  0.00    0.00   10.00 ^ clkbuf_0_CLK_A/A (CLKBUF_X3)
+     4   13.23    0.01    0.03   10.04 ^ clkbuf_0_CLK_A/Z (CLKBUF_X3)
+                                         clknet_0_CLK_A (net)
+                  0.01    0.00   10.04 ^ clkbuf_2_3__f_CLK_A/A (CLKBUF_X3)
+    12   26.07    0.02    0.05   10.09 ^ clkbuf_2_3__f_CLK_A/Z (CLKBUF_X3)
+                                         clknet_2_3__leaf_CLK_A (net)
+                  0.02    0.00   10.09 ^ clkbuf_leaf_20_CLK_A/A (CLKBUF_X3)
+     8    9.83    0.01    0.04   10.13 ^ clkbuf_leaf_20_CLK_A/Z (CLKBUF_X3)
+                                         clknet_leaf_20_CLK_A (net)
+                  0.01    0.00   10.13 ^ u_sender.payload[11]$_DFFE_PP0P_/CK (DFFR_X1)
+                          0.00   10.13   clock reconvergence pessimism
+                          0.05   10.17   library recovery time
+                                 10.17   data required time
+-----------------------------------------------------------------------------
+                                 10.17   data required time
+                                 -0.46   data arrival time
+-----------------------------------------------------------------------------
+                                  9.71   slack (MET)
+
+
+Startpoint: u_sender.payload[8]$_DFFE_PP0P_
+            (rising edge-triggered flip-flop clocked by CLK_A)
+Endpoint: u_receiver.words[14][8]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by CLK_B)
+Path Group: path delay
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.01    0.00    0.00 ^ u_sender.payload[8]$_DFFE_PP0P_/CK (DFFR_X1)
+    17   28.03    0.06    0.16    0.16 ^ u_sender.payload[8]$_DFFE_PP0P_/Q (DFFR_X1)
+                                         cdc_data[8] (net)
+                  0.06    0.01    0.17 ^ _2630_/B (MUX2_X1)
+     1    1.59    0.01    0.05    0.22 ^ _2630_/Z (MUX2_X1)
+                                         _0291_ (net)
+                  0.01    0.00    0.22 ^ u_receiver.words[14][8]$_DFFE_PP_/D (DFF_X1)
+                                  0.22   data arrival time
+
+                         14.00   14.00   max_delay
+                         -0.03   13.97   library setup time
+                                 13.97   data required time
+-----------------------------------------------------------------------------
+                                 13.97   data required time
+                                 -0.22   data arrival time
+-----------------------------------------------------------------------------
+                                 13.75   slack (MET)
+
+
+Startpoint: u_sender.state[0]$_DFF_PP1_
+            (rising edge-triggered flip-flop clocked by CLK_A)
+Endpoint: IN_READY (output port clocked by CLK_A)
+Path Group: CLK_A
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock CLK_A (rise edge)
+                          0.00    0.00   clock source latency
+     1    8.57    0.00    0.00    0.00 ^ CLK_A (in)
+                                         CLK_A (net)
+                  0.00    0.00    0.00 ^ clkbuf_0_CLK_A/A (CLKBUF_X3)
+     4   13.23    0.01    0.03    0.04 ^ clkbuf_0_CLK_A/Z (CLKBUF_X3)
+                                         clknet_0_CLK_A (net)
+                  0.01    0.00    0.04 ^ clkbuf_2_1__f_CLK_A/A (CLKBUF_X3)
+    11   27.62    0.02    0.05    0.09 ^ clkbuf_2_1__f_CLK_A/Z (CLKBUF_X3)
+                                         clknet_2_1__leaf_CLK_A (net)
+                  0.02    0.00    0.09 ^ clkbuf_leaf_35_CLK_A/A (CLKBUF_X3)
+     8   10.75    0.01    0.04    0.13 ^ clkbuf_leaf_35_CLK_A/Z (CLKBUF_X3)
+                                         clknet_leaf_35_CLK_A (net)
+                  0.01    0.00    0.13 ^ u_sender.state[0]$_DFF_PP1_/CK (DFFS_X1)
+     9   15.77    0.04    0.12    0.25 ^ u_sender.state[0]$_DFF_PP1_/Q (DFFS_X1)
+                                         u_sender.state[0] (net)
+                  0.04    0.00    0.25 ^ _3329_/A1 (AND2_X1)
+     1    1.16    0.01    0.04    0.29 ^ _3329_/ZN (AND2_X1)
+                                         net37 (net)
+                  0.01    0.00    0.29 ^ output38/A (BUF_X1)
+     1    1.54    0.01    0.02    0.31 ^ output38/Z (BUF_X1)
+                                         IN_READY (net)
+                  0.01    0.00    0.31 ^ IN_READY (out)
+                                  0.31   data arrival time
+
+                         10.00   10.00   clock CLK_A (rise edge)
+                          0.00   10.00   clock network delay (propagated)
+                          0.00   10.00   clock reconvergence pessimism
+                         -1.00    9.00   output external delay
+                                  9.00   data required time
+-----------------------------------------------------------------------------
+                                  9.00   data required time
+                                 -0.31   data arrival time
+-----------------------------------------------------------------------------
+                                  8.69   slack (MET)
+
+
+Startpoint: u_receiver.output_index[1]$_DFFE_PP0P_
+            (rising edge-triggered flip-flop clocked by CLK_B)
+Endpoint: DATA_OUT[4] (output port clocked by CLK_B)
+Path Group: CLK_B
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock CLK_B (rise edge)
+                          0.00    0.00   clock source latency
+     1    8.10    0.00    0.00    0.00 ^ CLK_B (in)
+                                         CLK_B (net)
+                  0.00    0.00    0.00 ^ clkbuf_0_CLK_B/A (CLKBUF_X3)
+     4   14.54    0.01    0.04    0.04 ^ clkbuf_0_CLK_B/Z (CLKBUF_X3)
+                                         clknet_0_CLK_B (net)
+                  0.01    0.00    0.04 ^ clkbuf_2_0__f_CLK_B/A (CLKBUF_X3)
+    10   23.58    0.02    0.05    0.09 ^ clkbuf_2_0__f_CLK_B/Z (CLKBUF_X3)
+                                         clknet_2_0__leaf_CLK_B (net)
+                  0.02    0.00    0.09 ^ clkbuf_leaf_31_CLK_B/A (CLKBUF_X3)
+     9   11.42    0.01    0.04    0.13 ^ clkbuf_leaf_31_CLK_B/Z (CLKBUF_X3)
+                                         clknet_leaf_31_CLK_B (net)
+                  0.01    0.00    0.13 ^ u_receiver.output_index[1]$_DFFE_PP0P_/CK (DFFR_X1)
+    16   41.50    0.09    0.20    0.32 ^ u_receiver.output_index[1]$_DFFE_PP0P_/Q (DFFR_X1)
+                                         u_receiver.output_index[1] (net)
+                  0.09    0.00    0.33 ^ place86/A (BUF_X2)
+    29   72.87    0.08    0.11    0.44 ^ place86/Z (BUF_X2)
+                                         net85 (net)
+                  0.08    0.01    0.45 ^ place85/A (BUF_X2)
+    30   70.36    0.08    0.11    0.56 ^ place85/Z (BUF_X2)
+                                         net84 (net)
+                  0.08    0.00    0.56 ^ _3239_/S (MUX2_X1)
+     1    1.34    0.01    0.06    0.63 v _3239_/Z (MUX2_X1)
+                                         _1315_ (net)
+                  0.01    0.00    0.63 v _3240_/B (MUX2_X1)
+     1    1.58    0.01    0.06    0.68 v _3240_/Z (MUX2_X1)
+                                         _1316_ (net)
+                  0.01    0.00    0.68 v _3241_/B (MUX2_X2)
+     1    2.16    0.01    0.05    0.74 v _3241_/Z (MUX2_X2)
+                                         _1317_ (net)
+                  0.01    0.00    0.74 v _3242_/A2 (AND2_X1)
+     1    2.79    0.01    0.03    0.77 v _3242_/ZN (AND2_X1)
+                                         _1318_ (net)
+                  0.01    0.00    0.77 v _3243_/A2 (OR2_X2)
+     1    2.50    0.01    0.05    0.82 v _3243_/ZN (OR2_X2)
+                                         net31 (net)
+                  0.01    0.00    0.82 v output32/A (BUF_X1)
+     1    0.80    0.00    0.02    0.84 v output32/Z (BUF_X1)
+                                         DATA_OUT[4] (net)
+                  0.00    0.00    0.84 v DATA_OUT[4] (out)
+                                  0.84   data arrival time
+
+                         14.00   14.00   clock CLK_B (rise edge)
+                          0.00   14.00   clock network delay (propagated)
+                          0.00   14.00   clock reconvergence pessimism
+                         -1.00   13.00   output external delay
+                                 13.00   data required time
+-----------------------------------------------------------------------------
+                                 13.00   data required time
+                                 -0.84   data arrival time
+-----------------------------------------------------------------------------
+                                 12.16   slack (MET)
+
+
+
+==========================================================================
+finish report_checks -unconstrained
+--------------------------------------------------------------------------
+Startpoint: u_reset_a.second_stage$_DFF_PP1_
+            (rising edge-triggered flip-flop clocked by CLK_A)
+Endpoint: u_sender.payload[11]$_DFFE_PP0P_
+          (recovery check against rising-edge clock CLK_A)
+Path Group: asynchronous
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock CLK_A (rise edge)
+                          0.00    0.00   clock source latency
+     1    8.57    0.00    0.00    0.00 ^ CLK_A (in)
+                                         CLK_A (net)
+                  0.00    0.00    0.00 ^ clkbuf_0_CLK_A/A (CLKBUF_X3)
+     4   13.23    0.01    0.03    0.04 ^ clkbuf_0_CLK_A/Z (CLKBUF_X3)
+                                         clknet_0_CLK_A (net)
+                  0.01    0.00    0.04 ^ clkbuf_2_1__f_CLK_A/A (CLKBUF_X3)
+    11   27.62    0.02    0.05    0.09 ^ clkbuf_2_1__f_CLK_A/Z (CLKBUF_X3)
+                                         clknet_2_1__leaf_CLK_A (net)
+                  0.02    0.00    0.09 ^ clkbuf_leaf_33_CLK_A/A (CLKBUF_X3)
+     8   10.18    0.01    0.04    0.13 ^ clkbuf_leaf_33_CLK_A/Z (CLKBUF_X3)
+                                         clknet_leaf_33_CLK_A (net)
+                  0.01    0.00    0.13 ^ u_reset_a.second_stage$_DFF_PP1_/CK (DFFS_X1)
+     3    5.53    0.02    0.08    0.21 ^ u_reset_a.second_stage$_DFF_PP1_/QN (DFFS_X1)
+                                         _0005_ (net)
+                  0.02    0.00    0.21 ^ hold99/A (CLKBUF_X1)
+     1    0.92    0.01    0.03    0.24 ^ hold99/Z (CLKBUF_X1)
+                                         net98 (net)
+                  0.01    0.00    0.24 ^ hold97/A (CLKBUF_X1)
+     1    0.94    0.01    0.03    0.26 ^ hold97/Z (CLKBUF_X1)
+                                         net96 (net)
+                  0.01    0.00    0.26 ^ hold91/A (CLKBUF_X1)
+     1    1.09    0.01    0.03    0.29 ^ hold91/Z (CLKBUF_X1)
+                                         net90 (net)
+                  0.01    0.00    0.29 ^ hold98/A (CLKBUF_X1)
+     2    3.13    0.01    0.03    0.32 ^ hold98/Z (CLKBUF_X1)
+                                         net97 (net)
+                  0.01    0.00    0.32 ^ hold90/A (CLKBUF_X1)
+     1    1.10    0.01    0.03    0.35 ^ hold90/Z (CLKBUF_X1)
+                                         net89 (net)
+                  0.01    0.00    0.35 ^ hold92/A (CLKBUF_X1)
+    13   35.02    0.08    0.10    0.46 ^ hold92/Z (CLKBUF_X1)
+                                         net91 (net)
+                  0.08    0.01    0.46 ^ u_sender.payload[11]$_DFFE_PP0P_/RN (DFFR_X1)
+                                  0.46   data arrival time
+
+                         10.00   10.00   clock CLK_A (rise edge)
+                          0.00   10.00   clock source latency
+     1    8.57    0.00    0.00   10.00 ^ CLK_A (in)
+                                         CLK_A (net)
+                  0.00    0.00   10.00 ^ clkbuf_0_CLK_A/A (CLKBUF_X3)
+     4   13.23    0.01    0.03   10.04 ^ clkbuf_0_CLK_A/Z (CLKBUF_X3)
+                                         clknet_0_CLK_A (net)
+                  0.01    0.00   10.04 ^ clkbuf_2_3__f_CLK_A/A (CLKBUF_X3)
+    12   26.07    0.02    0.05   10.09 ^ clkbuf_2_3__f_CLK_A/Z (CLKBUF_X3)
+                                         clknet_2_3__leaf_CLK_A (net)
+                  0.02    0.00   10.09 ^ clkbuf_leaf_20_CLK_A/A (CLKBUF_X3)
+     8    9.83    0.01    0.04   10.13 ^ clkbuf_leaf_20_CLK_A/Z (CLKBUF_X3)
+                                         clknet_leaf_20_CLK_A (net)
+                  0.01    0.00   10.13 ^ u_sender.payload[11]$_DFFE_PP0P_/CK (DFFR_X1)
+                          0.00   10.13   clock reconvergence pessimism
+                          0.05   10.17   library recovery time
+                                 10.17   data required time
+-----------------------------------------------------------------------------
+                                 10.17   data required time
+                                 -0.46   data arrival time
+-----------------------------------------------------------------------------
+                                  9.71   slack (MET)
+
+
+Startpoint: u_sender.payload[8]$_DFFE_PP0P_
+            (rising edge-triggered flip-flop clocked by CLK_A)
+Endpoint: u_receiver.words[14][8]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by CLK_B)
+Path Group: path delay
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.01    0.00    0.00 ^ u_sender.payload[8]$_DFFE_PP0P_/CK (DFFR_X1)
+    17   28.03    0.06    0.16    0.16 ^ u_sender.payload[8]$_DFFE_PP0P_/Q (DFFR_X1)
+                                         cdc_data[8] (net)
+                  0.06    0.01    0.17 ^ _2630_/B (MUX2_X1)
+     1    1.59    0.01    0.05    0.22 ^ _2630_/Z (MUX2_X1)
+                                         _0291_ (net)
+                  0.01    0.00    0.22 ^ u_receiver.words[14][8]$_DFFE_PP_/D (DFF_X1)
+                                  0.22   data arrival time
+
+                         14.00   14.00   max_delay
+                         -0.03   13.97   library setup time
+                                 13.97   data required time
+-----------------------------------------------------------------------------
+                                 13.97   data required time
+                                 -0.22   data arrival time
+-----------------------------------------------------------------------------
+                                 13.75   slack (MET)
+
+
+Startpoint: u_sender.state[0]$_DFF_PP1_
+            (rising edge-triggered flip-flop clocked by CLK_A)
+Endpoint: IN_READY (output port clocked by CLK_A)
+Path Group: CLK_A
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock CLK_A (rise edge)
+                          0.00    0.00   clock source latency
+     1    8.57    0.00    0.00    0.00 ^ CLK_A (in)
+                                         CLK_A (net)
+                  0.00    0.00    0.00 ^ clkbuf_0_CLK_A/A (CLKBUF_X3)
+     4   13.23    0.01    0.03    0.04 ^ clkbuf_0_CLK_A/Z (CLKBUF_X3)
+                                         clknet_0_CLK_A (net)
+                  0.01    0.00    0.04 ^ clkbuf_2_1__f_CLK_A/A (CLKBUF_X3)
+    11   27.62    0.02    0.05    0.09 ^ clkbuf_2_1__f_CLK_A/Z (CLKBUF_X3)
+                                         clknet_2_1__leaf_CLK_A (net)
+                  0.02    0.00    0.09 ^ clkbuf_leaf_35_CLK_A/A (CLKBUF_X3)
+     8   10.75    0.01    0.04    0.13 ^ clkbuf_leaf_35_CLK_A/Z (CLKBUF_X3)
+                                         clknet_leaf_35_CLK_A (net)
+                  0.01    0.00    0.13 ^ u_sender.state[0]$_DFF_PP1_/CK (DFFS_X1)
+     9   15.77    0.04    0.12    0.25 ^ u_sender.state[0]$_DFF_PP1_/Q (DFFS_X1)
+                                         u_sender.state[0] (net)
+                  0.04    0.00    0.25 ^ _3329_/A1 (AND2_X1)
+     1    1.16    0.01    0.04    0.29 ^ _3329_/ZN (AND2_X1)
+                                         net37 (net)
+                  0.01    0.00    0.29 ^ output38/A (BUF_X1)
+     1    1.54    0.01    0.02    0.31 ^ output38/Z (BUF_X1)
+                                         IN_READY (net)
+                  0.01    0.00    0.31 ^ IN_READY (out)
+                                  0.31   data arrival time
+
+                         10.00   10.00   clock CLK_A (rise edge)
+                          0.00   10.00   clock network delay (propagated)
+                          0.00   10.00   clock reconvergence pessimism
+                         -1.00    9.00   output external delay
+                                  9.00   data required time
+-----------------------------------------------------------------------------
+                                  9.00   data required time
+                                 -0.31   data arrival time
+-----------------------------------------------------------------------------
+                                  8.69   slack (MET)
+
+
+Startpoint: u_receiver.output_index[1]$_DFFE_PP0P_
+            (rising edge-triggered flip-flop clocked by CLK_B)
+Endpoint: DATA_OUT[4] (output port clocked by CLK_B)
+Path Group: CLK_B
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock CLK_B (rise edge)
+                          0.00    0.00   clock source latency
+     1    8.10    0.00    0.00    0.00 ^ CLK_B (in)
+                                         CLK_B (net)
+                  0.00    0.00    0.00 ^ clkbuf_0_CLK_B/A (CLKBUF_X3)
+     4   14.54    0.01    0.04    0.04 ^ clkbuf_0_CLK_B/Z (CLKBUF_X3)
+                                         clknet_0_CLK_B (net)
+                  0.01    0.00    0.04 ^ clkbuf_2_0__f_CLK_B/A (CLKBUF_X3)
+    10   23.58    0.02    0.05    0.09 ^ clkbuf_2_0__f_CLK_B/Z (CLKBUF_X3)
+                                         clknet_2_0__leaf_CLK_B (net)
+                  0.02    0.00    0.09 ^ clkbuf_leaf_31_CLK_B/A (CLKBUF_X3)
+     9   11.42    0.01    0.04    0.13 ^ clkbuf_leaf_31_CLK_B/Z (CLKBUF_X3)
+                                         clknet_leaf_31_CLK_B (net)
+                  0.01    0.00    0.13 ^ u_receiver.output_index[1]$_DFFE_PP0P_/CK (DFFR_X1)
+    16   41.50    0.09    0.20    0.32 ^ u_receiver.output_index[1]$_DFFE_PP0P_/Q (DFFR_X1)
+                                         u_receiver.output_index[1] (net)
+                  0.09    0.00    0.33 ^ place86/A (BUF_X2)
+    29   72.87    0.08    0.11    0.44 ^ place86/Z (BUF_X2)
+                                         net85 (net)
+                  0.08    0.01    0.45 ^ place85/A (BUF_X2)
+    30   70.36    0.08    0.11    0.56 ^ place85/Z (BUF_X2)
+                                         net84 (net)
+                  0.08    0.00    0.56 ^ _3239_/S (MUX2_X1)
+     1    1.34    0.01    0.06    0.63 v _3239_/Z (MUX2_X1)
+                                         _1315_ (net)
+                  0.01    0.00    0.63 v _3240_/B (MUX2_X1)
+     1    1.58    0.01    0.06    0.68 v _3240_/Z (MUX2_X1)
+                                         _1316_ (net)
+                  0.01    0.00    0.68 v _3241_/B (MUX2_X2)
+     1    2.16    0.01    0.05    0.74 v _3241_/Z (MUX2_X2)
+                                         _1317_ (net)
+                  0.01    0.00    0.74 v _3242_/A2 (AND2_X1)
+     1    2.79    0.01    0.03    0.77 v _3242_/ZN (AND2_X1)
+                                         _1318_ (net)
+                  0.01    0.00    0.77 v _3243_/A2 (OR2_X2)
+     1    2.50    0.01    0.05    0.82 v _3243_/ZN (OR2_X2)
+                                         net31 (net)
+                  0.01    0.00    0.82 v output32/A (BUF_X1)
+     1    0.80    0.00    0.02    0.84 v output32/Z (BUF_X1)
+                                         DATA_OUT[4] (net)
+                  0.00    0.00    0.84 v DATA_OUT[4] (out)
+                                  0.84   data arrival time
+
+                         14.00   14.00   clock CLK_B (rise edge)
+                          0.00   14.00   clock network delay (propagated)
+                          0.00   14.00   clock reconvergence pessimism
+                         -1.00   13.00   output external delay
+                                 13.00   data required time
+-----------------------------------------------------------------------------
+                                 13.00   data required time
+                                 -0.84   data arrival time
+-----------------------------------------------------------------------------
+                                 12.16   slack (MET)
+
+
+
+==========================================================================
+finish report_check_types -max_slew -max_cap -max_fanout -violators
+--------------------------------------------------------------------------
+
+==========================================================================
+finish max_slew_check_slack
+--------------------------------------------------------------------------
+0.07744210958480835
+
+==========================================================================
+finish max_slew_check_limit
+--------------------------------------------------------------------------
+0.1985349953174591
+
+==========================================================================
+finish max_slew_check_slack_limit
+--------------------------------------------------------------------------
+0.3901
+
+==========================================================================
+finish max_fanout_check_slack
+--------------------------------------------------------------------------
+1.0000000150474662e+30
+
+==========================================================================
+finish max_fanout_check_limit
+--------------------------------------------------------------------------
+1.0000000150474662e+30
+
+==========================================================================
+finish max_capacitance_check_slack
+--------------------------------------------------------------------------
+2.5454154014587402
+
+==========================================================================
+finish max_capacitance_check_limit
+--------------------------------------------------------------------------
+53.405799865722656
+
+==========================================================================
+finish max_capacitance_check_slack_limit
+--------------------------------------------------------------------------
+0.0477
+
+==========================================================================
+finish max_slew_violation_count
+--------------------------------------------------------------------------
+max slew violation count 0
+
+==========================================================================
+finish max_fanout_violation_count
+--------------------------------------------------------------------------
+max fanout violation count 0
+
+==========================================================================
+finish max_cap_violation_count
+--------------------------------------------------------------------------
+max cap violation count 0
+
+==========================================================================
+finish setup_violation_count
+--------------------------------------------------------------------------
+setup violation count 0
+
+==========================================================================
+finish hold_violation_count
+--------------------------------------------------------------------------
+hold violation count 0
+
+==========================================================================
+finish report_checks -path_delay max reg to reg
+--------------------------------------------------------------------------
+Startpoint: u_reset_a.second_stage$_DFF_PP1_
+            (rising edge-triggered flip-flop clocked by CLK_A)
+Endpoint: u_sender.payload[11]$_DFFE_PP0P_
+          (recovery check against rising-edge clock CLK_A)
+Path Group: asynchronous
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock CLK_A (rise edge)
+   0.00    0.00   clock source latency
+   0.00    0.00 ^ CLK_A (in)
+   0.04    0.04 ^ clkbuf_0_CLK_A/Z (CLKBUF_X3)
+   0.05    0.09 ^ clkbuf_2_1__f_CLK_A/Z (CLKBUF_X3)
+   0.04    0.13 ^ clkbuf_leaf_33_CLK_A/Z (CLKBUF_X3)
+   0.00    0.13 ^ u_reset_a.second_stage$_DFF_PP1_/CK (DFFS_X1)
+   0.08    0.21 ^ u_reset_a.second_stage$_DFF_PP1_/QN (DFFS_X1)
+   0.03    0.24 ^ hold99/Z (CLKBUF_X1)
+   0.03    0.26 ^ hold97/Z (CLKBUF_X1)
+   0.03    0.29 ^ hold91/Z (CLKBUF_X1)
+   0.03    0.32 ^ hold98/Z (CLKBUF_X1)
+   0.03    0.35 ^ hold90/Z (CLKBUF_X1)
+   0.10    0.46 ^ hold92/Z (CLKBUF_X1)
+   0.01    0.46 ^ u_sender.payload[11]$_DFFE_PP0P_/RN (DFFR_X1)
+           0.46   data arrival time
+
+  10.00   10.00   clock CLK_A (rise edge)
+   0.00   10.00   clock source latency
+   0.00   10.00 ^ CLK_A (in)
+   0.04   10.04 ^ clkbuf_0_CLK_A/Z (CLKBUF_X3)
+   0.05   10.09 ^ clkbuf_2_3__f_CLK_A/Z (CLKBUF_X3)
+   0.04   10.13 ^ clkbuf_leaf_20_CLK_A/Z (CLKBUF_X3)
+   0.00   10.13 ^ u_sender.payload[11]$_DFFE_PP0P_/CK (DFFR_X1)
+   0.00   10.13   clock reconvergence pessimism
+   0.05   10.17   library recovery time
+          10.17   data required time
+---------------------------------------------------------
+          10.17   data required time
+          -0.46   data arrival time
+---------------------------------------------------------
+           9.71   slack (MET)
+
+
+Startpoint: u_sender.payload[8]$_DFFE_PP0P_
+            (rising edge-triggered flip-flop clocked by CLK_A)
+Endpoint: u_receiver.words[14][8]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by CLK_B)
+Path Group: path delay
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00 ^ u_sender.payload[8]$_DFFE_PP0P_/CK (DFFR_X1)
+   0.16    0.16 ^ u_sender.payload[8]$_DFFE_PP0P_/Q (DFFR_X1)
+   0.05    0.22 ^ _2630_/Z (MUX2_X1)
+   0.00    0.22 ^ u_receiver.words[14][8]$_DFFE_PP_/D (DFF_X1)
+           0.22   data arrival time
+
+  14.00   14.00   max_delay
+  -0.03   13.97   library setup time
+          13.97   data required time
+---------------------------------------------------------
+          13.97   data required time
+          -0.22   data arrival time
+---------------------------------------------------------
+          13.75   slack (MET)
+
+
+Startpoint: u_sender.transfer_index[2]$_DFFE_PP0P_
+            (rising edge-triggered flip-flop clocked by CLK_A)
+Endpoint: u_sender.payload[10]$_DFFE_PP0P_
+          (rising edge-triggered flip-flop clocked by CLK_A)
+Path Group: CLK_A
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock CLK_A (rise edge)
+   0.00    0.00   clock source latency
+   0.00    0.00 ^ CLK_A (in)
+   0.04    0.04 ^ clkbuf_0_CLK_A/Z (CLKBUF_X3)
+   0.05    0.09 ^ clkbuf_2_1__f_CLK_A/Z (CLKBUF_X3)
+   0.04    0.13 ^ clkbuf_leaf_36_CLK_A/Z (CLKBUF_X3)
+   0.00    0.13 ^ u_sender.transfer_index[2]$_DFFE_PP0P_/CK (DFFR_X1)
+   0.14    0.27 v u_sender.transfer_index[2]$_DFFE_PP0P_/Q (DFFR_X1)
+   0.16    0.42 ^ _2022_/ZN (INV_X1)
+   0.15    0.58 ^ place74/Z (BUF_X1)
+   0.09    0.66 v _2232_/Z (MUX2_X2)
+   0.06    0.72 v _2233_/Z (MUX2_X2)
+   0.04    0.77 ^ _2234_/ZN (OAI22_X1)
+   0.02    0.79 v _2242_/ZN (AOI21_X1)
+   0.00    0.79 v u_sender.payload[10]$_DFFE_PP0P_/D (DFFR_X1)
+           0.79   data arrival time
+
+  10.00   10.00   clock CLK_A (rise edge)
+   0.00   10.00   clock source latency
+   0.00   10.00 ^ CLK_A (in)
+   0.04   10.04 ^ clkbuf_0_CLK_A/Z (CLKBUF_X3)
+   0.05   10.09 ^ clkbuf_2_3__f_CLK_A/Z (CLKBUF_X3)
+   0.04   10.13 ^ clkbuf_leaf_22_CLK_A/Z (CLKBUF_X3)
+   0.00   10.13 ^ u_sender.payload[10]$_DFFE_PP0P_/CK (DFFR_X1)
+   0.00   10.13   clock reconvergence pessimism
+  -0.04   10.09   library setup time
+          10.09   data required time
+---------------------------------------------------------
+          10.09   data required time
+          -0.79   data arrival time
+---------------------------------------------------------
+           9.30   slack (MET)
+
+
+Startpoint: u_req.settled$_DFF_PP0_
+            (rising edge-triggered flip-flop clocked by CLK_B)
+Endpoint: u_receiver.words[10][11]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by CLK_B)
+Path Group: CLK_B
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock CLK_B (rise edge)
+   0.00    0.00   clock source latency
+   0.00    0.00 ^ CLK_B (in)
+   0.04    0.04 ^ clkbuf_0_CLK_B/Z (CLKBUF_X3)
+   0.05    0.09 ^ clkbuf_2_0__f_CLK_B/Z (CLKBUF_X3)
+   0.04    0.13 ^ clkbuf_leaf_33_CLK_B/Z (CLKBUF_X3)
+   0.00    0.13 ^ u_req.settled$_DFF_PP0_/CK (DFFR_X1)
+   0.12    0.25 ^ u_req.settled$_DFF_PP0_/Q (DFFR_X1)
+   0.06    0.31 ^ _2361_/ZN (AND3_X1)
+   0.04    0.35 v _2413_/ZN (NAND2_X1)
+   0.15    0.50 ^ _2553_/ZN (NOR2_X2)
+   0.07    0.57 v _2558_/Z (MUX2_X1)
+   0.00    0.57 v u_receiver.words[10][11]$_DFFE_PP_/D (DFF_X1)
+           0.57   data arrival time
+
+  14.00   14.00   clock CLK_B (rise edge)
+   0.00   14.00   clock source latency
+   0.00   14.00 ^ CLK_B (in)
+   0.04   14.04 ^ clkbuf_0_CLK_B/Z (CLKBUF_X3)
+   0.05   14.09 ^ clkbuf_2_3__f_CLK_B/Z (CLKBUF_X3)
+   0.04   14.13 ^ clkbuf_leaf_13_CLK_B/Z (CLKBUF_X3)
+   0.00   14.13 ^ u_receiver.words[10][11]$_DFFE_PP_/CK (DFF_X1)
+   0.00   14.13   clock reconvergence pessimism
+  -0.04   14.09   library setup time
+          14.09   data required time
+---------------------------------------------------------
+          14.09   data required time
+          -0.57   data arrival time
+---------------------------------------------------------
+          13.52   slack (MET)
+
+
+
+==========================================================================
+finish report_checks -path_delay min reg to reg
+--------------------------------------------------------------------------
+Startpoint: u_reset_b.second_stage$_DFF_PP1_
+            (rising edge-triggered flip-flop clocked by CLK_B)
+Endpoint: u_receiver.receive_index[1]$_DFFE_PP0P_
+          (removal check against rising-edge clock CLK_B)
+Path Group: asynchronous
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock CLK_B (rise edge)
+   0.00    0.00   clock source latency
+   0.00    0.00 ^ CLK_B (in)
+   0.04    0.04 ^ clkbuf_0_CLK_B/Z (CLKBUF_X3)
+   0.05    0.09 ^ clkbuf_2_0__f_CLK_B/Z (CLKBUF_X3)
+   0.04    0.13 ^ clkbuf_leaf_33_CLK_B/Z (CLKBUF_X3)
+   0.00    0.13 ^ u_reset_b.second_stage$_DFF_PP1_/CK (DFFS_X1)
+   0.09    0.21 ^ u_reset_b.second_stage$_DFF_PP1_/QN (DFFS_X1)
+   0.03    0.24 ^ hold96/Z (CLKBUF_X1)
+   0.03    0.27 ^ hold94/Z (CLKBUF_X1)
+   0.03    0.30 ^ hold93/Z (CLKBUF_X1)
+   0.10    0.41 ^ hold95/Z (CLKBUF_X1)
+   0.00    0.41 ^ u_receiver.receive_index[1]$_DFFE_PP0P_/RN (DFFR_X1)
+           0.41   data arrival time
+
+   0.00    0.00   clock CLK_B (rise edge)
+   0.00    0.00   clock source latency
+   0.00    0.00 ^ CLK_B (in)
+   0.04    0.04 ^ clkbuf_0_CLK_B/Z (CLKBUF_X3)
+   0.05    0.09 ^ clkbuf_2_0__f_CLK_B/Z (CLKBUF_X3)
+   0.04    0.13 ^ clkbuf_leaf_32_CLK_B/Z (CLKBUF_X3)
+   0.00    0.13 ^ u_receiver.receive_index[1]$_DFFE_PP0P_/CK (DFFR_X1)
+   0.00    0.13   clock reconvergence pessimism
+   0.28    0.40   library removal time
+           0.40   data required time
+---------------------------------------------------------
+           0.40   data required time
+          -0.41   data arrival time
+---------------------------------------------------------
+           0.00   slack (MET)
+
+
+Startpoint: u_reset_a.first_stage$_DFF_PP1_
+            (rising edge-triggered flip-flop clocked by CLK_A)
+Endpoint: u_reset_a.second_stage$_DFF_PP1_
+          (rising edge-triggered flip-flop clocked by CLK_A)
+Path Group: CLK_A
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock CLK_A (rise edge)
+   0.00    0.00   clock source latency
+   0.00    0.00 ^ CLK_A (in)
+   0.04    0.04 ^ clkbuf_0_CLK_A/Z (CLKBUF_X3)
+   0.05    0.09 ^ clkbuf_2_1__f_CLK_A/Z (CLKBUF_X3)
+   0.04    0.13 ^ clkbuf_leaf_33_CLK_A/Z (CLKBUF_X3)
+   0.00    0.13 ^ u_reset_a.first_stage$_DFF_PP1_/CK (DFFS_X1)
+   0.09    0.21 v u_reset_a.first_stage$_DFF_PP1_/Q (DFFS_X1)
+   0.00    0.21 v u_reset_a.second_stage$_DFF_PP1_/D (DFFS_X1)
+           0.21   data arrival time
+
+   0.00    0.00   clock CLK_A (rise edge)
+   0.00    0.00   clock source latency
+   0.00    0.00 ^ CLK_A (in)
+   0.04    0.04 ^ clkbuf_0_CLK_A/Z (CLKBUF_X3)
+   0.05    0.09 ^ clkbuf_2_1__f_CLK_A/Z (CLKBUF_X3)
+   0.04    0.13 ^ clkbuf_leaf_33_CLK_A/Z (CLKBUF_X3)
+   0.00    0.13 ^ u_reset_a.second_stage$_DFF_PP1_/CK (DFFS_X1)
+   0.00    0.13   clock reconvergence pessimism
+   0.00    0.13   library hold time
+           0.13   data required time
+---------------------------------------------------------
+           0.13   data required time
+          -0.21   data arrival time
+---------------------------------------------------------
+           0.08   slack (MET)
+
+
+Startpoint: u_reset_b.first_stage$_DFF_PP1_
+            (rising edge-triggered flip-flop clocked by CLK_B)
+Endpoint: u_reset_b.second_stage$_DFF_PP1_
+          (rising edge-triggered flip-flop clocked by CLK_B)
+Path Group: CLK_B
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock CLK_B (rise edge)
+   0.00    0.00   clock source latency
+   0.00    0.00 ^ CLK_B (in)
+   0.04    0.04 ^ clkbuf_0_CLK_B/Z (CLKBUF_X3)
+   0.05    0.09 ^ clkbuf_2_0__f_CLK_B/Z (CLKBUF_X3)
+   0.04    0.13 ^ clkbuf_leaf_33_CLK_B/Z (CLKBUF_X3)
+   0.00    0.13 ^ u_reset_b.first_stage$_DFF_PP1_/CK (DFFS_X1)
+   0.09    0.21 v u_reset_b.first_stage$_DFF_PP1_/Q (DFFS_X1)
+   0.00    0.21 v u_reset_b.second_stage$_DFF_PP1_/D (DFFS_X1)
+           0.21   data arrival time
+
+   0.00    0.00   clock CLK_B (rise edge)
+   0.00    0.00   clock source latency
+   0.00    0.00 ^ CLK_B (in)
+   0.04    0.04 ^ clkbuf_0_CLK_B/Z (CLKBUF_X3)
+   0.05    0.09 ^ clkbuf_2_0__f_CLK_B/Z (CLKBUF_X3)
+   0.04    0.13 ^ clkbuf_leaf_33_CLK_B/Z (CLKBUF_X3)
+   0.00    0.13 ^ u_reset_b.second_stage$_DFF_PP1_/CK (DFFS_X1)
+   0.00    0.13   clock reconvergence pessimism
+   0.00    0.13   library hold time
+           0.13   data required time
+---------------------------------------------------------
+           0.13   data required time
+          -0.21   data arrival time
+---------------------------------------------------------
+           0.08   slack (MET)
+
+
+
+==========================================================================
+finish critical path target clock latency max path
+--------------------------------------------------------------------------
+0.1280
+
+==========================================================================
+finish critical path target clock latency min path
+--------------------------------------------------------------------------
+0.1312
+
+==========================================================================
+finish critical path source clock latency min path
+--------------------------------------------------------------------------
+0.0000
+
+==========================================================================
+finish critical path delay
+--------------------------------------------------------------------------
+0.3128
+
+==========================================================================
+finish critical path slack
+--------------------------------------------------------------------------
+8.6872
+
+==========================================================================
+finish slack div critical path delay
+--------------------------------------------------------------------------
+2777.237852
+
+==========================================================================
+finish report_power
+--------------------------------------------------------------------------
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             3.36e-04   7.73e-06   4.33e-05   3.87e-04  57.0%
+Combinational          9.81e-06   3.25e-05   3.95e-05   8.18e-05  12.0%
+Clock                  9.79e-05   1.09e-04   3.60e-06   2.11e-04  31.0%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  4.44e-04   1.49e-04   8.64e-05   6.80e-04 100.0%
+                          65.3%      22.0%      12.7%

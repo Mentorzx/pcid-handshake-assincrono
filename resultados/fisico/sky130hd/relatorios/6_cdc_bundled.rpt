@@ -1,0 +1,28 @@
+CLK_A to CLK_B max-delay path present for all 16 payload launch flops.
+Cross-domain hold paths and CLK_B to CLK_A timing paths are excluded.
+Intra-domain timing is active between the REQ and ACK synchronizer stages.
+
+Startpoint: u_sender.payload[0]$_DFFE_PP0P_
+            (rising edge-triggered flip-flop clocked by CLK_A)
+Endpoint: u_receiver.words[3][0]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by CLK_B)
+Path Group: path delay
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000 ^ u_sender.payload[0]$_DFFE_PP0P_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.8043    0.8043 ^ u_sender.payload[0]$_DFFE_PP0P_/Q (sky130_fd_sc_hd__dfrtp_1)
+   0.0182    0.8225 ^ u_receiver.words[3][0]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+             0.8225   data arrival time
+
+  14.0000   14.0000   max_delay
+  -0.2965   13.7035   library setup time
+            13.7035   data required time
+-------------------------------------------------------------
+            13.7035   data required time
+            -0.8225   data arrival time
+-------------------------------------------------------------
+            12.8810   slack (MET)
+
+

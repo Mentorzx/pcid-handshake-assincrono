@@ -1,0 +1,10 @@
+VCD info: dumpfile build/sim-bordas-coincidentes/asic_handshake.vcd opened for output.
+Clocks: A=10 ns, B=14 ns, B offset=2000 ps
+Reset recovered after five accepted inputs
+Reset recovered from CDC phase 10 (request pending)
+Reset recovered from CDC phase 11 (request acknowledged)
+Reset recovered from CDC phase 01 (acknowledgement pending deassertion)
+Reset recovered from backpressure on the first output
+Completed block: inputs=16 handshakes=16 outputs=16 input_bubbles=13 output_stalls=9
+PASS asic_handshake resets=7
+tb/tb_asic_handshake.sv:398: $finish called at 6940000 (1ps)

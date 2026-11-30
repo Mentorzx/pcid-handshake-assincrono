@@ -1,0 +1,146 @@
+{
+   "creator": "Yosys 0.68+ (git sha1 a5af9d690, Release, GNU /usr/bin/c++ 13.3.0) [github.com/The-OpenROAD-Project/yosys at HEAD]",
+   "invocation": "stat -json -top asic_handshake ",
+   "modules": {
+      "\\sender": {
+         "num_wires":         573,
+         "num_wire_bits":     890,
+         "num_pub_wires":     28,
+         "num_pub_wire_bits": 324,
+         "num_ports":         8,
+         "num_port_bits":     38,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         854,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$_ANDNOT_": 21,
+            "$_AND_": 168,
+            "$_DFFE_PP0P_": 25,
+            "$_DFFE_PP_": 256,
+            "$_DFF_PP0_": 5,
+            "$_DFF_PP1_": 1,
+            "$_MUX_": 85,
+            "$_NAND_": 186,
+            "$_NOR_": 24,
+            "$_ORNOT_": 68,
+            "$_OR_": 15
+         }
+      },
+      "\\reset_sync": {
+         "num_wires":         5,
+         "num_wire_bits":     5,
+         "num_pub_wires":     5,
+         "num_pub_wire_bits": 5,
+         "num_ports":         3,
+         "num_port_bits":     3,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         2,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$_DFF_PP1_": 2
+         }
+      },
+      "\\receiver": {
+         "num_wires":         611,
+         "num_wire_bits":     902,
+         "num_pub_wires":     29,
+         "num_pub_wire_bits": 308,
+         "num_ports":         10,
+         "num_port_bits":     40,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         873,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$_ANDNOT_": 16,
+            "$_AND_": 201,
+            "$_DFFE_PP0P_": 11,
+            "$_DFFE_PP_": 256,
+            "$_DFF_PP0_": 2,
+            "$_DFF_PP1_": 1,
+            "$_MUX_": 66,
+            "$_NAND_": 201,
+            "$_NOR_": 42,
+            "$_NOT_": 3,
+            "$_ORNOT_": 64,
+            "$_OR_": 4,
+            "$_XNOR_": 1,
+            "$_XOR_": 5
+         }
+      },
+      "\\cdc_sync": {
+         "num_wires":         6,
+         "num_wire_bits":     6,
+         "num_pub_wires":     6,
+         "num_pub_wire_bits": 6,
+         "num_ports":         4,
+         "num_port_bits":     4,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         2,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$_DFF_PP0_": 2
+         }
+      },
+      "\\asic_handshake": {
+         "num_wires":         18,
+         "num_wire_bits":     63,
+         "num_pub_wires":     18,
+         "num_pub_wire_bits": 63,
+         "num_ports":         11,
+         "num_port_bits":     41,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         0,
+         "num_submodules":       6,
+         "num_cells_by_type": {
+            "cdc_sync": 2,
+            "receiver": 1,
+            "reset_sync": 2,
+            "sender": 1
+         }
+      }
+   },
+      "design": {
+         "num_wires":         1224,
+         "num_wire_bits":     1877,
+         "num_pub_wires":     97,
+         "num_pub_wire_bits": 717,
+         "num_ports":         43,
+         "num_port_bits":     133,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         1735,
+         "num_submodules":       6,
+         "num_cells_by_type": {
+            "$_ANDNOT_": 37,
+            "$_AND_": 369,
+            "$_DFFE_PP0P_": 36,
+            "$_DFFE_PP_": 512,
+            "$_DFF_PP0_": 11,
+            "$_DFF_PP1_": 6,
+            "$_MUX_": 151,
+            "$_NAND_": 387,
+            "$_NOR_": 66,
+            "$_NOT_": 3,
+            "$_ORNOT_": 132,
+            "$_OR_": 19,
+            "$_XNOR_": 1,
+            "$_XOR_": 5,
+            "cdc_sync": 2,
+            "receiver": 1,
+            "reset_sync": 2,
+            "sender": 1
+         }
+      }
+}
+

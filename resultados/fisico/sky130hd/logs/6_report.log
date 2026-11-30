@@ -1,0 +1,72 @@
+OpenROAD 26Q4-518-gbc739caf43 
+Features included (+) or not (-): -GPU +GUI -Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+read_liberty /tmp/engg56-physical-check/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_db /workspace/asicvirtualmachine/build/physical/results/sky130hd/asic_handshake/base/6_1_fill.odb
+read_sdc /workspace/asicvirtualmachine/build/physical/results/sky130hd/asic_handshake/base/6_1_fill.sdc
+source /tmp/engg56-physical-check/flow/platforms/sky130hd/setRC.tcl
+write_db /workspace/asicvirtualmachine/build/physical/results/sky130hd/asic_handshake/base/6_final.odb
+write_sdc -no_timestamp /workspace/asicvirtualmachine/build/physical/results/sky130hd/asic_handshake/base/6_final.sdc
+Deleted 0 routing obstructions
+Warning: master sky130_ef_sc_hd__decap_12 has signal pins but no liberty cell
+Warning: master sky130_ef_sc_hd__decap_12 has signal pins but no liberty cell
+Elapsed time: 0:00.25[h:]min:sec. CPU time: user 0.24 sys 0.03 (108%). Peak memory: 26416KB.
+Global output passed lec test
+[INFO RCX-0431] Defined process_corner X with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner X
+[INFO RCX-0435] Reading extraction model file /tmp/engg56-physical-check/flow/platforms/sky130hd/rcx_patterns.rules ...
+[INFO RCX-0436] RC segment generation asic_handshake (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 6232 rc segments
+[INFO RCX-0439] Coupling Cap extraction asic_handshake ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 60% of 12914 wires extracted
+[INFO RCX-0442] 100% of 12914 wires extracted
+[INFO RCX-0045] Extract 1203 nets, 7425 rsegs, 7425 caps, 10359 ccs
+[INFO RCX-0443] 1203 nets finished
+[INFO PSM-0040] All shapes on net VDD are connected.
+########## IR report #################
+Net              : VDD
+Corner           : default
+Total power      : 4.50e-03 W
+Supply voltage   : 1.80e+00 V
+Worstcase voltage: 1.80e+00 V
+Average voltage  : 1.80e+00 V
+Average IR drop  : 1.40e-05 V
+Worstcase IR drop: 1.17e-04 V
+Percentage drop  : 0.01 %
+######################################
+[INFO PSM-0040] All shapes on net VSS are connected.
+########## IR report #################
+Net              : VSS
+Corner           : default
+Total power      : 4.50e-03 W
+Supply voltage   : 0.00e+00 V
+Worstcase voltage: 1.46e-04 V
+Average voltage  : 1.18e-05 V
+Average IR drop  : 1.18e-05 V
+Worstcase IR drop: 1.46e-04 V
+Percentage drop  : 0.01 %
+######################################
+Cell type report:                       Count       Area
+  Fill cell                              6724   47553.11
+  Tap cell                                959    1199.90
+  Clock buffer                             73    1465.16
+  Timing Repair Buffer                     67     600.58
+  Inverter                                 15      56.30
+  Clock inverter                           28     295.28
+  Sequential cell                         565   16711.03
+  Multi-Input combinational cell          466    5077.37
+  Total                                  8897   72958.72
+Report metrics stage 6, finish...
+
+==========================================================================
+finish report_design_area
+--------------------------------------------------------------------------
+Design area 25406 um^2 35% utilization.
+source /workspace/asicvirtualmachine/physical/report_cdc.tcl
+Elapsed time: 0:03.53[h:]min:sec. CPU time: user 3.24 sys 0.47 (104%). Peak memory: 212448KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+6_report                             0        0     1.08       25 N/A

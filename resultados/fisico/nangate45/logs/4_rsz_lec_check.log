@@ -1,0 +1,111 @@
+[2026-11-29 21:08:59.062] [miter_logger] [info] MiterStrategy::run starting
+[2026-11-29 21:08:59.062] [miter_logger] [info] Collecting POs for design 0: asic_handshake
+
+[2026-11-29 21:08:59.069] [miter_logger] [info] Collected 1153 PIs for design 0
+
+[2026-11-29 21:08:59.069] [miter_logger] [info] Collected 1203 POs for design 0
+
+[2026-11-29 21:08:59.069] [miter_logger] [info] design 0 PI summary by model/term (1153 total terminals, 15 unique rows):
+| Model          | Term      | Count |
+|----------------|-----------|-------|
+| DFF_X1         | Q         |   512 |
+| DFF_X1         | QN        |   512 |
+| DFFR_X1        | Q         |    46 |
+| DFFR_X1        | QN        |    46 |
+| asic_handshake | DATA_IN   |    16 |
+| DFFS_X1        | Q         |     6 |
+| DFFS_X1        | QN        |     6 |
+| LOGIC0_X1      | Z         |     2 |
+| DFFR_X2        | Q         |     1 |
+| DFFR_X2        | QN        |     1 |
+| asic_handshake | CLK_A     |     1 |
+| asic_handshake | CLK_B     |     1 |
+| asic_handshake | IN_VALID  |     1 |
+| asic_handshake | OUT_READY |     1 |
+| asic_handshake | RESET     |     1 |
+
+[2026-11-29 21:08:59.069] [miter_logger] [info] design 0 PO summary by model/term (1203 total terminals, 16 unique rows):
+| Model          | Term      | Count |
+|----------------|-----------|-------|
+| DFF_X1         | CK        |   512 |
+| DFF_X1         | D         |   512 |
+| DFFR_X1        | CK        |    46 |
+| DFFR_X1        | D         |    46 |
+| DFFR_X1        | RN        |    46 |
+| asic_handshake | DATA_OUT  |    16 |
+| DFFS_X1        | CK        |     6 |
+| DFFS_X1        | D         |     6 |
+| DFFS_X1        | SN        |     6 |
+| DFFR_X2        | CK        |     1 |
+| DFFR_X2        | D         |     1 |
+| DFFR_X2        | RN        |     1 |
+| asic_handshake | IN_READY  |     1 |
+| asic_handshake | OUT_DONE  |     1 |
+| asic_handshake | OUT_VALID |     1 |
+| asic_handshake | RX_DONE   |     1 |
+
+[2026-11-29 21:08:59.069] [miter_logger] [info] Collecting POs for design 1: asic_handshake
+
+[2026-11-29 21:08:59.075] [miter_logger] [info] size of common inputs: 1151
+[2026-11-29 21:08:59.075] [miter_logger] [info] size of diff0 inputs: 0
+[2026-11-29 21:08:59.075] [miter_logger] [info] size of diff1 inputs: 0
+[2026-11-29 21:08:59.075] [miter_logger] [info] Collected 1153 PIs for design 1
+
+[2026-11-29 21:08:59.075] [miter_logger] [info] Collected 1203 POs for design 1
+
+[2026-11-29 21:08:59.075] [miter_logger] [info] design 1 PI summary by model/term (1153 total terminals, 15 unique rows):
+| Model          | Term      | Count |
+|----------------|-----------|-------|
+| DFF_X1         | Q         |   512 |
+| DFF_X1         | QN        |   512 |
+| DFFR_X1        | Q         |    46 |
+| DFFR_X1        | QN        |    46 |
+| asic_handshake | DATA_IN   |    16 |
+| DFFS_X1        | Q         |     6 |
+| DFFS_X1        | QN        |     6 |
+| LOGIC0_X1      | Z         |     2 |
+| DFFR_X2        | Q         |     1 |
+| DFFR_X2        | QN        |     1 |
+| asic_handshake | CLK_A     |     1 |
+| asic_handshake | CLK_B     |     1 |
+| asic_handshake | IN_VALID  |     1 |
+| asic_handshake | OUT_READY |     1 |
+| asic_handshake | RESET     |     1 |
+
+[2026-11-29 21:08:59.075] [miter_logger] [info] design 1 PO summary by model/term (1203 total terminals, 16 unique rows):
+| Model          | Term      | Count |
+|----------------|-----------|-------|
+| DFF_X1         | CK        |   512 |
+| DFF_X1         | D         |   512 |
+| DFFR_X1        | CK        |    46 |
+| DFFR_X1        | D         |    46 |
+| DFFR_X1        | RN        |    46 |
+| asic_handshake | DATA_OUT  |    16 |
+| DFFS_X1        | CK        |     6 |
+| DFFS_X1        | D         |     6 |
+| DFFS_X1        | SN        |     6 |
+| DFFR_X2        | CK        |     1 |
+| DFFR_X2        | D         |     1 |
+| DFFR_X2        | RN        |     1 |
+| asic_handshake | IN_READY  |     1 |
+| asic_handshake | OUT_DONE  |     1 |
+| asic_handshake | OUT_VALID |     1 |
+| asic_handshake | RX_DONE   |     1 |
+
+[2026-11-29 21:08:59.075] [miter_logger] [info] normalizeInputs: starting
+[2026-11-29 21:08:59.076] [miter_logger] [info] size of common inputs: 1153
+[2026-11-29 21:08:59.076] [miter_logger] [info] size of diff0 inputs: 0
+[2026-11-29 21:08:59.076] [miter_logger] [info] size of diff1 inputs: 0
+[2026-11-29 21:08:59.076] [miter_logger] [info] normalizeOutputs: starting
+[2026-11-29 21:08:59.077] [miter_logger] [info] size of common outputs: 1203
+[2026-11-29 21:08:59.077] [miter_logger] [info] size of diff0 outputs: 0
+[2026-11-29 21:08:59.077] [miter_logger] [info] size of diff1 outputs: 0
+[2026-11-29 21:08:59.077] [miter_logger] [info] size of PIs in circuit 0: 1153
+[2026-11-29 21:08:59.077] [miter_logger] [info] size of PIs in circuit 1: 1153
+[2026-11-29 21:08:59.077] [miter_logger] [info] size of POs in circuit 0: 1203
+[2026-11-29 21:08:59.077] [miter_logger] [info] size of POs in circuit 1: 1203
+[2026-11-29 21:08:59.101] [miter_logger] [info] Building miter expression
+[2026-11-29 21:08:59.101] [miter_logger] [info] Finished building miter expression
+[2026-11-29 21:08:59.101] [miter_logger] [info] Starting solver
+[2026-11-29 21:08:59.101] [miter_logger] [info] SAT solver finished: UNSAT
+[2026-11-29 21:08:59.101] [miter_logger] [info] Circuits are IDENTICAL
