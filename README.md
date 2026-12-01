@@ -30,6 +30,10 @@ O Icarus Verilog grava o VCD em `build/asic_handshake.vcd`. O Yosys grava a
 netlist genérica em `build/asic_handshake_generic.v`. O OpenROAD grava os
 layouts e relatórios em `build/physical/`.
 
+O testbench também roda pelo `Makefile.simulation` do exemplo da disciplina.
+Sem o argumento `+vcd=<arquivo>`, o VCD é gravado como `asic_handshake.vcd` no
+diretório corrente.
+
 ## Integrantes
 
 - Alex Lira
