@@ -1,0 +1,160 @@
+\chapter{Verificação funcional}
+\label{cap:verificacao}
+
+\section{Estrutura do \textit{testbench}}
+
+O \textit{testbench} \sinal{tb/tb\_asic\_handshake.sv} instancia o módulo de
+topo, gera os dois clocks com períodos e defasagem configuráveis por
+\textit{plusargs} (\sinal{+clk\_a\_ns}, \sinal{+clk\_b\_ns},
+\sinal{+phase\_b\_ps}) e é autoverificável: qualquer violação encerra a
+simulação com \sinal{\$fatal} e uma mensagem que identifica o cenário. Os
+monitores conferem continuamente:
+
+\begin{itemize}
+	\item \textbf{conteúdo e ordem} das palavras na entrada, no barramento
+	      \sinal{cdc\_data} e na saída, contra um vetor de referência;
+	\item \textbf{as quatro fases do \textit{handshake}}: cada transição de
+	      $(\sinal{req},\sinal{ack})$ deve seguir
+	      $00\rightarrow10\rightarrow11\rightarrow01\rightarrow00$ e ocorrer
+	      somente após a amostra sincronizada da fase anterior;
+	\item \textbf{sincronização}: \sinal{req\_b} e \sinal{ack\_a} só podem
+	      mudar em uma borda do clock receptor e devem repetir o valor
+	      amostrado na borda anterior (dois estágios);
+	\item \textbf{estabilidade do barramento}: \sinal{cdc\_data} não pode
+	      mudar entre a subida de \sinal{req} e o fim do \textit{handshake};
+	\item \textbf{interfaces}: \sinal{IN\_READY} ativo enquanto faltarem
+	      palavras; \sinal{OUT\_VALID} só após \sinal{RX\_DONE};
+	      \sinal{DATA\_OUT} e \sinal{OUT\_VALID} estáveis enquanto
+	      \sinal{OUT\_READY} estiver baixo; \sinal{RX\_DONE} somente após 16
+	      reconhecimentos; \sinal{OUT\_DONE} somente após o 16º aceite;
+	\item \textbf{reset}: ativação assíncrona com todas as saídas e sinais de
+	      protocolo em zero, e liberação de cada reset local em uma borda do
+	      próprio clock, após pelo menos duas bordas.
+\end{itemize}
+
+\section{Sequência de cenários}
+
+Cada execução aplica a sequência abaixo, que inclui sete resets:
+
+\begin{enumerate}
+	\item reset inicial e verificação do estado ocioso;
+	\item reset após cinco palavras aceitas (captura parcial);
+	\item reset com o \textit{handshake} nas fases \sinal{10}, \sinal{11} e
+	      \sinal{01} (três execuções);
+	\item reset durante a espera do consumidor na primeira palavra de saída;
+	\item bloco completo, com pausas da fonte (\sinal{IN\_VALID} baixo antes
+	      das palavras 0, 3, 7, 12 e 15) e esperas do consumidor
+	      (\sinal{OUT\_READY} baixo nas palavras 0, 6 e 15);
+	\item oferta de uma 17ª palavra após a conclusão, que deve ser recusada;
+	\item reset após a conclusão.
+\end{enumerate}
+
+Cada bloco interrompido usa um padrão de dados distinto (\textit{tag}
+aplicada por XOR), para que dados remanescentes de um bloco anterior sejam
+detectados. As 16 palavras de referência incluem valores extremos
+(\sinal{0000}, \sinal{FFFF}), padrões alternados (\sinal{55AA},
+\sinal{AA55}) e palavras com um único bit diferente (\sinal{8001},
+\sinal{7FFE}).
+
+\section{Resultados}
+
+\subsection{Cenários documentados}
+
+A Tabela~\ref{tab:cenarios} resume os três cenários de referência,
+reexecutados na máquina virtual. Os três terminaram com
+\sinal{PASS asic\_handshake resets=7}. A conferência independente dos
+arquivos VCD, reconstruindo as palavras aceitas em \sinal{DATA\_OUT}, também
+confirmou as 16 palavras na ordem correta.
+
+\begin{table}[H]
+	\centering
+	\caption{Cenários de simulação de referência.}
+	\label{tab:cenarios}
+	\begin{tabular}{lrrrrr}
+		\toprule
+		Cenário & $T_A$ (ns) & $T_B$ (ns) & Fase de B (ns) & E / H / S\textsuperscript{a} & Resets \\
+		\midrule
+		Nominal             & 10 & 14 & 2,3 & 16 / 16 / 16 & 7 \\
+		Sender mais lento   & 17 &  8 & 0,9 & 16 / 16 / 16 & 7 \\
+		Bordas coincidentes & 10 & 14 & 2,0 & 16 / 16 / 16 & 7 \\
+		\bottomrule
+		\multicolumn{6}{l}{\footnotesize \textsuperscript{a} entradas aceitas / \textit{handshakes} completos / saídas aceitas no bloco concluído.}
+	\end{tabular}
+\end{table}
+
+No cenário de bordas coincidentes, a defasagem de \SI{2}{\nano\second} faz
+bordas de \sinal{CLK\_A} e \sinal{CLK\_B} coincidirem periodicamente (a
+cada \SI{70}{\nano\second}), o que exercita a amostragem de sinais que mudam
+no mesmo instante da borda receptora.
+
+\subsection{Varredura de relações de clock}
+
+Para verificar que o protocolo não depende de uma relação específica entre os
+clocks, o \textit{testbench} foi executado em 90 combinações de períodos
+$T_A, T_B \in \{2, 3, 5, 7, 10, 13, 17, 23, 31, 40\}$~ns, com
+$T_A \neq T_B$, cobrindo razões de 1:20 a 20:1, e uma defasagem diferente para
+cada par. As 90 execuções terminaram com \sinal{PASS}, com tempos de
+simulação entre \SI{1,45}{\micro\second} e \SI{21,9}{\micro\second}. A
+compilação com \sinal{iverilog -Wall} não produziu avisos.
+
+\subsection{Testes de mutação}
+
+Para avaliar a capacidade do \textit{testbench} de detectar erros, foram
+criadas 12 versões do RTL, cada uma com um defeito deliberado
+\cite{jia2011mutation}. Cada mutante foi simulado nos cenários nominal,
+\enquote{Sender mais lento} e $T_A=\SI{3}{\nano\second}$,
+$T_B=\SI{31}{\nano\second}$. A Tabela~\ref{tab:mutacoes} mostra o resultado.
+
+\begin{table}[H]
+	\centering
+	\caption{Testes de mutação do RTL.}
+	\label{tab:mutacoes}
+	\small
+	\begin{tabularx}{\textwidth}{lLl}
+		\toprule
+		Mutante & Defeito introduzido & Resultado \\
+		\midrule
+		M1  & Sincronizador com um único estágio & Detectado \\
+		M2  & \sinal{req} sobe na mesma borda em que \sinal{payload} é carregado & Não detectado\textsuperscript{a} \\
+		M3  & Sender não espera \sinal{ack\_a} voltar a zero & Detectado \\
+		M4  & Receiver grava o banco em todo ciclo de \sinal{WAIT\_REQ\_HIGH} & Não detectado\textsuperscript{a} \\
+		M5  & \sinal{RX\_DONE} ativado na primeira palavra & Detectado \\
+		M6  & Saída avança sem \sinal{OUT\_READY} & Detectado \\
+		M7  & Índice de saída decrementa (ordem invertida) & Detectado \\
+		M8  & Reset local liberado sem sincronização & Detectado \\
+		M9  & Sender captura só 15 palavras & Detectado \\
+		M10 & \sinal{payload} alterado durante o \textit{handshake} & Detectado \\
+		M11 & \sinal{OUT\_DONE} uma palavra antes & Detectado \\
+		M12 & Sender volta a aceitar entradas após concluir & Detectado \\
+		\bottomrule
+		\multicolumn{3}{p{0.95\textwidth}}{\footnotesize \textsuperscript{a} mutantes funcionalmente equivalentes em RTL; ver texto.}
+	\end{tabularx}
+\end{table}
+
+Os dois mutantes não detectados não alteram o comportamento observável em
+uma simulação RTL. Em M2, o dado e o pedido saem de flip-flops na mesma borda;
+como o pedido ainda atravessa dois estágios de sincronização, o dado chega
+estável à captura, e a diferença é apenas a perda da margem de um ciclo de
+\sinal{CLK\_A}. Em M4, as gravações extras são sobrescritas pela captura
+válida na borda em que \sinal{req\_b} é observado. Ambos os casos afetam
+apenas a margem física ou o consumo, não a função, e não podem ser
+detectados por simulação RTL, que não modela atrasos de fio nem
+metastabilidade. Os dez defeitos funcionais foram detectados.
+
+\section{Formas de onda}
+
+A Figura~\ref{fig:ondas} foi gerada a partir do VCD do cenário nominal pelo
+script \sinal{scripts/waveform.py}. Os painéis mostram, de cima para baixo: a
+ativação assíncrona do reset e a liberação de \sinal{reset\_a} e
+\sinal{reset\_b} em bordas dos respectivos clocks; a captura na interface de
+entrada com pausas de \sinal{IN\_VALID}; um ciclo completo de
+\textit{handshake}, com \sinal{cdc\_data} estável durante as quatro fases; a
+leitura externa com espera de \sinal{OUT\_READY}; e a conclusão, com a
+subida de \sinal{OUT\_DONE} após a 16ª palavra.
+
+\begin{figure}[p]
+	\centering
+	\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{formas-de-onda}
+	\caption{Formas de onda do cenário nominal: reset, captura, \textit{handshake} REQ/ACK, leitura externa com espera e conclusão.}
+	\label{fig:ondas}
+\end{figure}

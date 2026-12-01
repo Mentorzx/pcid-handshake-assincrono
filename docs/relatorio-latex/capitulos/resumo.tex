@@ -1,0 +1,24 @@
+\setlength{\absparsep}{18pt}
+\begin{resumo}
+Este relatório descreve o projeto de um circuito integrado digital que recebe
+16 palavras de 16 bits em um domínio de clock (\sinal{CLK\_A}), transfere o
+bloco para um segundo domínio assíncrono (\sinal{CLK\_B}) por meio de um
+\textit{handshake} REQ/ACK de quatro fases e entrega as palavras, na mesma
+ordem, por uma interface \textit{valid/ready}. Os sinais de controle cruzam os
+domínios por sincronizadores de dois flip-flops, o barramento de dados segue a
+estratégia \textit{bundled-data} e o reset tem ativação assíncrona e liberação
+sincronizada em cada domínio. O RTL em SystemVerilog foi verificado por um
+\textit{testbench} autoverificável com monitores de protocolo, executado em 93
+combinações de períodos e fases de clock e avaliado por 12 mutações
+deliberadas do RTL. A síntese lógica com Yosys resultou em
+\num{1735}~células genéricas e 565~flip-flops. A implementação física com
+OpenROAD Flow Scripts foi concluída nas plataformas Nangate45 e Sky130HD, sem
+violações de temporização ou de regras de projeto, com área de células de
+\SI{4975}{\micro\meter\squared} e \SI{25405.6}{\micro\meter\squared},
+respectivamente. O relatório discute as restrições de temporização adotadas
+para os cruzamentos de domínio e as limitações da análise estática nesses
+caminhos.
+
+\textbf{Palavras-chave}: circuitos integrados digitais. cruzamento de domínios
+de clock. \textit{handshake} de quatro fases. SystemVerilog. OpenROAD.
+\end{resumo}

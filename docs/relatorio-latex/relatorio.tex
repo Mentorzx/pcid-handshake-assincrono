@@ -1,0 +1,65 @@
+\documentclass{UFBA_Relatorio}
+
+% ---------------------------------------------------------------------
+% Dados da capa e da folha de rosto
+% ---------------------------------------------------------------------
+\titulo{Sistema de Comunicação com Handshake Assíncrono entre Domínios de Clock}
+\autor{Alex Lira\\Alisson Vasconcellos\\Igor Gomes}
+\local{Salvador -- BA}
+\data{Dezembro de 2026}
+\tipotrabalho{Relatório técnico}
+\departamento{Departamento de Engenharia Elétrica e de Computação}
+\disciplina{ENGG56 -- Projeto de Circuitos Integrados Digitais -- 2026.2}
+\professor{Prof. Wagner Luiz Alves de Oliveira}
+\preambulo{Relatório técnico do trabalho em grupo da disciplina ENGG56 --
+Projeto de Circuitos Integrados Digitais, da Escola Politécnica da
+Universidade Federal da Bahia, apresentando modelagem, verificação, síntese
+lógica e implementação física de um circuito integrado digital.}
+
+\begin{document}
+\selectlanguage{brazil}
+\frenchspacing
+
+% ---------------------------------------------------------------------
+% Elementos pré-textuais
+% ---------------------------------------------------------------------
+\pretextual
+\imprimircapa
+\imprimirfolhaderosto*{}
+\input{capitulos/resumo}
+
+\pdfbookmark[0]{\listfigurename}{lof}
+\listoffigures*
+\cleardoublepage
+\pdfbookmark[0]{\listtablename}{lot}
+\listoftables*
+\cleardoublepage
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
+\cleardoublepage
+
+% ---------------------------------------------------------------------
+% Elementos textuais
+% ---------------------------------------------------------------------
+\textual
+\input{capitulos/introducao}
+\input{capitulos/arquitetura}
+\input{capitulos/cdc}
+\input{capitulos/verificacao}
+\input{capitulos/sintese}
+\input{capitulos/fisico}
+\input{capitulos/limitacoes}
+\input{capitulos/conclusao}
+
+% ---------------------------------------------------------------------
+% Elementos pós-textuais
+% ---------------------------------------------------------------------
+\postextual
+\bibliography{referencias}
+
+\begin{apendicesenv}
+\partapendices
+\input{capitulos/apendices}
+\end{apendicesenv}
+
+\end{document}

@@ -1,0 +1,161 @@
+\chapter{Síntese lógica}
+\label{cap:sintese}
+
+\section{Execução}
+
+O alvo \sinal{make synth} executa o Yosys \cite{wolf2013yosys} com a
+sequência \sinal{read\_verilog -sv}, \sinal{hierarchy -check},
+\sinal{synth -top asic\_handshake} e \sinal{check -assert}, e grava a
+netlist genérica em Verilog e JSON, além das estatísticas por módulo. A
+verificação \sinal{check -assert} não encontrou problemas, e não foi
+inferido nenhum \textit{latch}. A reexecução na máquina virtual produziu
+estatísticas idênticas às armazenadas no repositório.
+
+\section{Recursos inferidos}
+
+A Tabela~\ref{tab:sintese-modulos} mostra a distribuição de células por
+módulo e a Tabela~\ref{tab:sintese-tipos}, por tipo de célula genérica.
+
+\begin{table}[H]
+	\centering
+	\caption{Células genéricas por módulo após a síntese.}
+	\label{tab:sintese-modulos}
+	\begin{tabular}{lrrr}
+		\toprule
+		Módulo / instâncias            & Células & Flip-flops & Combinacionais \\
+		\midrule
+		\sinal{sender}                 &   854 & 287 & 567 \\
+		\sinal{receiver}               &   873 & 270 & 603 \\
+		\sinal{cdc\_sync} (2 instâncias)   &     4 &   4 &   0 \\
+		\sinal{reset\_sync} (2 instâncias) &     4 &   4 &   0 \\
+		\midrule
+		\textbf{Total}                 & \textbf{1735} & \textbf{565} & \textbf{1170} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\begin{table}[H]
+	\centering
+	\caption{Células genéricas por tipo (projeto completo).}
+	\label{tab:sintese-tipos}
+	\small
+	\begin{tabularx}{\textwidth}{lrL}
+		\toprule
+		Célula & Qtd. & Descrição \\
+		\midrule
+		\sinal{\$\_DFFE\_PP\_}    & 512 & flip-flop com habilitação, sem reset \\
+		\sinal{\$\_DFFE\_PP0P\_}  &  36 & flip-flop com habilitação e reset assíncrono para 0 \\
+		\sinal{\$\_DFF\_PP0\_}    &  11 & flip-flop com reset assíncrono para 0 \\
+		\sinal{\$\_DFF\_PP1\_}    &   6 & flip-flop com \textit{preset} assíncrono \\
+		\sinal{\$\_MUX\_}         & 151 & multiplexador 2:1 \\
+		\sinal{\$\_NAND\_} / \sinal{\$\_AND\_} & 387 / 369 & portas NAND e AND \\
+		\sinal{\$\_ORNOT\_} / \sinal{\$\_ANDNOT\_} & 132 / 37 & portas com uma entrada invertida \\
+		\sinal{\$\_NOR\_} / \sinal{\$\_OR\_} & 66 / 19 & portas NOR e OR \\
+		\sinal{\$\_XOR\_} / \sinal{\$\_XNOR\_} / \sinal{\$\_NOT\_} & 5 / 1 / 3 & demais portas \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+\section{Inspeção da netlist}
+
+A netlist \sinal{asic\_handshake\_generic.v} preserva a hierarquia, o que
+permite associar cada flip-flop ao elemento RTL de origem
+(Tabela~\ref{tab:ffs}).
+
+\begin{table}[H]
+	\centering
+	\caption{Origem RTL dos 565 flip-flops.}
+	\label{tab:ffs}
+	\small
+	\begin{tabularx}{\textwidth}{Llr}
+		\toprule
+		Elemento RTL & Célula genérica & Qtd. \\
+		\midrule
+		Bancos \sinal{words} do Sender e do Receiver & \sinal{\$\_DFFE\_PP\_} & 512 \\
+		\sinal{payload} & \sinal{\$\_DFFE\_PP0P\_} & 16 \\
+		Índices \sinal{input\_index}, \sinal{transfer\_index}, \sinal{receive\_index}, \sinal{output\_index} & \sinal{\$\_DFFE\_PP0P\_} & 16 \\
+		\sinal{req}, \sinal{ack}, \sinal{rx\_done}, \sinal{out\_done} & \sinal{\$\_DFFE\_PP0P\_} & 4 \\
+		Estado do Sender (\textit{one-hot}) & \sinal{\$\_DFF\_PP0\_} / \sinal{\$\_DFF\_PP1\_} & 5 / 1 \\
+		Estado do Receiver (\textit{one-hot}) & \sinal{\$\_DFF\_PP0\_} / \sinal{\$\_DFF\_PP1\_} & 2 / 1 \\
+		Sincronizadores de \sinal{req} e \sinal{ack} & \sinal{\$\_DFF\_PP0\_} & 4 \\
+		Sincronizadores de reset & \sinal{\$\_DFF\_PP1\_} & 4 \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+\paragraph{Registradores dos bancos.} O Yosys não inferiu memória: cada
+palavra virou 16 flip-flops \sinal{\$\_DFFE\_PP\_}, cuja habilitação vem da
+decodificação do índice de 4 bits combinada com a condição de escrita
+($\sinal{in\_valid}\wedge\sinal{in\_ready}$ no Sender e
+$\sinal{WAIT\_REQ\_HIGH}\wedge\sinal{req\_sync}$ no Receiver). A leitura usa
+árvores de multiplexadores 16:1 por bit, que explicam a maior parte dos 151
+multiplexadores e das portas AND/NAND. Os bancos correspondem a 90,6\,\% dos
+flip-flops do projeto, consequência direta do requisito de armazenar 16
+palavras em cada domínio.
+
+\paragraph{Contadores.} O passo \sinal{alumacc} criou quatro células
+\sinal{\$alu}, uma por incremento de índice (\sinal{sender.sv}, linhas 46 e
+65; \sinal{receiver.sv}, linhas 52 e 61). Após o mapeamento e a otimização
+pelo ABC, cada incremento de 4 bits virou uma pequena rede de portas simples
+que realimenta flip-flops com habilitação. A habilitação vem dos bits de
+estado, por exemplo $\sinal{CAPTURE}\wedge\sinal{in\_valid}$ para
+\sinal{input\_index}.
+
+\paragraph{Máquinas de estados.} O passo \sinal{fsm\_detect} reconheceu
+\sinal{sender.state} e \sinal{receiver.state}, e o \sinal{fsm\_recode}
+substituiu a codificação binária do RTL por \textit{one-hot}. O Sender ficou
+com 6 bits de estado; o bit do estado inicial (\sinal{CAPTURE}) usa
+\textit{preset}. No Receiver, o bit de \sinal{COMPLETE} não alimenta nenhuma
+saída nem transição, pois \sinal{OUT\_DONE} é um registrador próprio, e foi
+removido pela otimização, restando 3 flip-flops de estado. Com a codificação
+\textit{one-hot}, as saídas de interface tornam-se um único bit de estado
+combinado com o reset local; na netlist, por exemplo,
+\sinal{out\_valid = state[1] \& \textasciitilde reset}.
+
+\paragraph{Sincronizadores.} Os módulos \sinal{cdc\_sync} e
+\sinal{reset\_sync} aparecem na netlist exatamente como no RTL: dois
+flip-flops em série, sem lógica entre eles (Listagem~\ref{lst:netlist-sync}).
+Os atributos \sinal{keep} e \sinal{async\_reg} preservam essa estrutura e os
+nomes \sinal{u\_req.meta} e \sinal{u\_ack.meta}, usados pelo SDC.
+
+\begin{lstlisting}[language=Verilog, caption={Trecho da netlist genérica: sincronizador de controle.}, label={lst:netlist-sync}]
+module cdc_sync(clk, reset, async_in, sync_out);
+  reg meta;
+  reg settled;
+  always @(posedge clk, posedge reset)
+    if (reset) meta <= 1'h0;
+    else meta <= async_in;
+  always @(posedge clk, posedge reset)
+    if (reset) settled <= 1'h0;
+    else settled <= meta;
+  assign sync_out = settled;
+endmodule
+\end{lstlisting}
+
+\section{Mapeamento tecnológico no fluxo físico}
+
+No ORFS, a síntese é refeita com mapeamento para as células de cada
+biblioteca e com a hierarquia achatada. A Tabela~\ref{tab:mapeamento} compara
+como os principais elementos foram mapeados.
+
+\begin{table}[H]
+	\centering
+	\caption{Mapeamento dos principais elementos nas duas plataformas.}
+	\label{tab:mapeamento}
+	\small
+	\begin{tabularx}{\textwidth}{lLL}
+		\toprule
+		Elemento & Nangate45 & Sky130HD \\
+		\midrule
+		Bancos & \sinal{DFF\_X1} + \sinal{MUX2\_X1} de realimentação & \sinal{edfxtp\_1} (flip-flop com habilitação integrada) \\
+		\sinal{payload} e índices & \sinal{DFFR\_X1} (reset assíncrono) & \sinal{dfrtp\_1} \\
+		Células combinacionais (após roteamento) & \num{1194} & 466 \\
+		Células sequenciais & 565 & 565 \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+A biblioteca Sky130HD oferece flip-flop com habilitação, o que absorve na
+célula sequencial os 512 multiplexadores de realimentação dos bancos. Isso
+explica por que o Sky130HD tem menos da metade das células combinacionais do
+Nangate45, apesar de ter área total maior.

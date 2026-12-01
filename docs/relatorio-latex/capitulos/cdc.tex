@@ -1,0 +1,127 @@
+\chapter{Cruzamento de domínios, reset e restrições de temporização}
+\label{cap:cdc}
+
+\section{Protocolo de quatro fases}
+
+Para cada palavra, o par $(\sinal{req},\sinal{ack})$ percorre a sequência
+$00 \rightarrow 10 \rightarrow 11 \rightarrow 01 \rightarrow 00$
+\cite{sparso2001asynchronous}:
+
+\begin{enumerate}
+	\item o Sender registra a palavra em \sinal{payload} e, no ciclo
+	      seguinte, ativa \sinal{req};
+	\item após dois flip-flops de sincronização, o Receiver observa
+	      \sinal{req\_b}~=~1, captura \sinal{cdc\_data} e ativa \sinal{ack};
+	\item o Sender observa \sinal{ack\_a}~=~1 e desativa \sinal{req};
+	\item o Receiver observa \sinal{req\_b}~=~0 e desativa \sinal{ack}; o
+	      Sender observa \sinal{ack\_a}~=~0 e só então avança para a próxima
+	      palavra.
+\end{enumerate}
+
+Como cada transição depende da observação sincronizada da transição anterior
+do outro lado, o protocolo funciona para qualquer relação de frequência e fase
+entre os clocks. O custo é a latência: cada fase atravessa dois estágios de
+sincronização. No cenário nominal ($T_A=\SI{10}{\nano\second}$,
+$T_B=\SI{14}{\nano\second}$), a simulação mede \SI{140}{\nano\second} entre
+pedidos consecutivos (14 ciclos de \sinal{CLK\_A}) e
+\SI{2,19}{\micro\second} para o bloco de 16 palavras.
+
+\section{Sincronizadores}
+
+O módulo \sinal{cdc\_sync} é uma cadeia de dois flip-flops no domínio
+receptor, com reset assíncrono para zero. Os registradores \sinal{meta} e
+\sinal{settled} recebem os atributos \sinal{async\_reg} e \sinal{keep}, que
+impedem o otimizador de fundi-los ou de inserir lógica entre eles. O primeiro
+estágio pode entrar em metastabilidade; o segundo dá a ele um período inteiro
+do clock receptor para resolver \cite{cummings2008cdc}.
+
+\section{Barramento \textit{bundled-data}}
+
+O barramento \sinal{cdc\_data[15:0]} não é sincronizado bit a bit, o que
+poderia capturar bits de palavras diferentes. Em vez disso, o protocolo
+garante que ele esteja estável sempre que o Receiver o captura:
+
+\begin{itemize}
+	\item \sinal{payload} é carregado em \sinal{LOAD\_DATA}, um ciclo de
+	      \sinal{CLK\_A} antes da subida de \sinal{req};
+	\item o Receiver só grava o banco na borda em que observa
+	      \sinal{req\_b}~=~1, ou seja, após pelo menos duas bordas de
+	      \sinal{CLK\_B} posteriores à subida de \sinal{req};
+	\item \sinal{payload} só muda depois que \sinal{ack\_a} retorna a zero,
+	      quando o Receiver já saiu do estado de captura.
+\end{itemize}
+
+A janela mínima entre o lançamento do dado e a sua captura é, portanto,
+\begin{equation}
+	t_{\text{janela}} \geq T_A + 2\,T_B \approx 10 + 2\times 14 = \SI{38}{\nano\second}
+	\label{eq:janela}
+\end{equation}
+no cenário nominal. Basta que o atraso físico de cada bit de \sinal{payload}
+até os flip-flops do banco do Receiver seja menor que essa janela, condição
+imposta de forma conservadora no SDC (Seção~\ref{sec:sdc}).
+
+\section{Reset}
+
+\sinal{RESET} é uma entrada externa ativa em nível alto. Cada domínio tem um
+\sinal{reset\_sync}: dois flip-flops com \textit{preset} assíncrono que
+produzem o reset local. Os resets internos \sinal{reset\_a} e
+\sinal{reset\_b} correspondem, respectivamente, aos sinais
+\sinal{reset\_sender} e \sinal{reset\_receiver} do enunciado.
+
+\begin{itemize}
+	\item \textbf{Ativação assíncrona}: quando \sinal{RESET} sobe, os dois
+	      resets locais sobem imediatamente, sem depender dos clocks, e
+	      levam FSMs, índices, \sinal{req}, \sinal{ack} e saídas de estado ao
+	      valor inicial.
+	\item \textbf{Liberação síncrona}: quando \sinal{RESET} desce, cada reset
+	      local é liberado na segunda borda de subida do seu próprio clock,
+	      fora da janela de \textit{recovery/removal} dos flip-flops.
+\end{itemize}
+
+As saídas \sinal{IN\_READY} e \sinal{OUT\_VALID} são forçadas a zero enquanto
+o reset local estiver ativo. Os bancos de dados não têm reset, pois os índices
+voltam a zero e o bloco é preenchido novamente antes de qualquer leitura.
+
+\section{Restrições de temporização (SDC)}
+\label{sec:sdc}
+
+O arquivo \sinal{physical/handshake.sdc} é comum às duas plataformas. A
+Tabela~\ref{tab:sdc} resume as restrições.
+
+\begin{table}[H]
+	\centering
+	\caption{Restrições do arquivo \sinal{handshake.sdc}.}
+	\label{tab:sdc}
+	\begin{tabularx}{\textwidth}{lL}
+		\toprule
+		Restrição & Valor e justificativa \\
+		\midrule
+		\sinal{create\_clock CLK\_A} & \SI{10}{\nano\second} (100~MHz), 50\,\% de ciclo ativo \\
+		\sinal{create\_clock CLK\_B} & \SI{14}{\nano\second} ($\approx$71,4~MHz), 50\,\% de ciclo ativo; período não múltiplo de $T_A$ \\
+		Atrasos de E/S & entradas de 0,1 a \SI{1,0}{\nano\second} e saídas de 0 a \SI{1,0}{\nano\second}, referidos ao clock de cada interface (hipóteses do grupo) \\
+		\sinal{set\_false\_path -from RESET} & a ativação do reset é assíncrona; os caminhos dos resets locais continuam temporizados (\textit{recovery/removal}) \\
+		\sinal{set\_false\_path} A$\rightarrow$\sinal{u\_req.meta} & só a entrada do 1º estágio do sincronizador de \sinal{req} \\
+		\sinal{set\_false\_path} B$\rightarrow$\sinal{u\_ack.meta} & só a entrada do 1º estágio do sincronizador de \sinal{ack} \\
+		\sinal{set\_max\_delay 14 -ignore\_clock\_latency} & dos 16 flip-flops de \sinal{payload} para o domínio B: limita o atraso do barramento a um período de \sinal{CLK\_B}, bem abaixo da janela da Equação~\eqref{eq:janela} \\
+		\sinal{set\_false\_path -hold} & mesmo par origem/destino do \sinal{set\_max\_delay}: o hold entre domínios não tem significado físico, pois a estabilidade vem do protocolo \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+O enunciado alerta que uma declaração ampla como
+\sinal{set\_clock\_groups -asynchronous} eliminaria da análise todos os
+caminhos entre domínios, inclusive o barramento de dados. Por isso o SDC
+aplica exceções pontuais. Para que uma mudança de nomes na netlist não faça
+uma exceção desaparecer em silêncio, o procedimento \sinal{engg56\_cdc\_cells}
+verifica a quantidade de flip-flops encontrada por cada padrão (1 para cada
+primeiro estágio e 16 para \sinal{payload}) e interrompe o fluxo em caso de
+divergência. Após o roteamento, o script \sinal{report\_cdc.tcl} confirma que:
+
+\begin{itemize}
+	\item cada um dos 16 flip-flops de \sinal{payload} tem caminho de atraso
+	      máximo até registradores do domínio B;
+	\item não há caminho de hold de A para B nem caminho temporizado de B
+	      para A;
+	\item o caminho entre os dois estágios de cada sincronizador continua
+	      temporizado no clock receptor.
+\end{itemize}

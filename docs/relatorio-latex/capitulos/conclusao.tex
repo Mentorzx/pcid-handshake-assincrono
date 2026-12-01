@@ -1,0 +1,66 @@
+\chapter{Dificuldades e conclusão}
+\label{cap:conclusao}
+
+\section{Dificuldades encontradas}
+
+\begin{itemize}
+	\item \textbf{Nomes estáveis para as exceções do SDC.} O ORFS achata a
+	      hierarquia e o Yosys renomeia os flip-flops mapeados. Foi preciso
+	      fixar \sinal{SYNTH\_HIERARCHICAL=0} com separador \sinal{.} e
+	      escrever padrões que contam os flip-flops encontrados, para que
+	      nenhuma exceção desaparecesse sem aviso.
+	\item \textbf{Roteamento no Sky130HD.} O roteador detalhado partiu de 729
+	      violações e precisou de várias iterações até zerá-las, enquanto o
+	      Nangate45 convergiu mais rapidamente.
+	\item \textbf{Execução fora da máquina virtual.} Ao copiar o fluxo para
+	      outro ambiente Linux, foi necessário incluir o arquivo apontado pelo
+	      link simbólico do modelo RCX do Sky130HD, e o Kepler Formal exigiu
+	      as bibliotecas instaladas na máquina virtual.
+	\item \textbf{Escolha das restrições CDC.} A primeira opção natural,
+	      \sinal{set\_clock\_groups -asynchronous}, removeria da análise o
+	      barramento de dados. Foi necessário combinar exceções pontuais,
+	      \sinal{set\_max\_delay} e auditoria pós-roteamento.
+	\item \textbf{Compatibilidade com os \textit{Makefiles} do guia da
+	      disciplina.} Ao executar o \textit{testbench} pelo
+	      \sinal{Makefile.simulation} do exemplo da disciplina, o arquivo VCD
+	      padrão (\sinal{build/asic\_handshake.vcd}) não pôde ser criado,
+	      porque esse fluxo não cria a pasta \sinal{build/}. Com o
+	      \sinal{Makefile} do projeto, ou passando \sinal{+vcd=<arquivo>}, a
+	      simulação funciona normalmente.
+\end{itemize}
+
+\section{Conclusão}
+
+O circuito projetado atende à especificação: recebe 16 palavras de 16 bits em
+\sinal{CLK\_A}, transfere o bloco a \sinal{CLK\_B} por um \textit{handshake}
+de quatro fases com sincronizadores de dois estágios e barramento
+\textit{bundled-data}, e entrega as palavras na ordem correta por uma
+interface \textit{valid/ready} que respeita a contrapressão do consumidor. O
+reset tem ativação assíncrona e liberação sincronizada em cada domínio.
+
+A verificação funcional combinou um \textit{testbench} autoverificável, com
+monitores para o protocolo, a sincronização, a estabilidade do barramento e o
+reset, três cenários de referência, uma varredura de 90 relações de clock e
+12 testes de mutação. O \textit{testbench} detectou todos os defeitos
+funcionais introduzidos.
+
+A síntese lógica produziu \num{1735} células genéricas e 565 flip-flops, dos
+quais 90,6\,\% pertencem aos bancos de registradores exigidos pela
+especificação. A implementação física foi concluída nas plataformas Nangate45
+e Sky130HD sem violações de temporização, de regras de roteamento ou de
+equivalência lógica, e o fluxo completo mostrou-se reprodutível bit a bit na
+máquina virtual da disciplina.
+
+As restrições de temporização excluem apenas o primeiro estágio dos
+sincronizadores e limitam o atraso do barramento, sem remover da análise os
+demais caminhos entre domínios. Como discutido no
+Capítulo~\ref{cap:limitacoes}, a STA não comprova a ausência de
+metastabilidade nem a correção do protocolo; essas propriedades vêm da
+arquitetura e da simulação.
+
+Como trabalhos futuros, sugerem-se: análise de temporização em cantos
+rápidos e lentos, com atenção à margem de \textit{removal} do reset no
+Nangate45; o cálculo numérico do MTBF a partir de parâmetros caracterizados
+da biblioteca; verificação CDC estrutural com ferramenta dedicada; simulação
+da netlist final com atrasos extraídos (SDF); e a extensão para operação
+contínua, com transferência de vários blocos sem reset intermediário.

@@ -1,0 +1,83 @@
+\chapter{Limitações da análise estática em caminhos CDC}
+\label{cap:limitacoes}
+
+A análise estática de temporização (STA) supõe que a origem e o destino de
+cada caminho têm uma relação de fase conhecida. Entre \sinal{CLK\_A} e
+\sinal{CLK\_B} essa relação não existe, e a ferramenta só consegue analisar
+esses caminhos sob hipóteses impostas pelas restrições. Isso limita a análise
+nos pontos discutidos a seguir.
+
+\section{Metastabilidade}
+
+A STA trata a entrada do primeiro estágio dos sincronizadores como caminho
+excluído (\sinal{set\_false\_path}). Ela não modela a probabilidade de esse
+flip-flop entrar em metastabilidade nem o tempo de resolução disponível. A
+taxa de falhas pode ser estimada pelo tempo médio entre falhas
+\cite{ginosar2011metastability}:
+\begin{equation}
+	\mathrm{MTBF} = \frac{e^{\,t_r/\tau}}{T_0\, f_{\mathrm{clk}}\, f_{\mathrm{dado}}},
+	\label{eq:mtbf}
+\end{equation}
+em que $t_r$ é o tempo disponível para resolução (aproximadamente um período
+do clock receptor menos o atraso e o \textit{setup} do segundo estágio),
+$\tau$ e $T_0$ são parâmetros do flip-flop, $f_{\mathrm{clk}}$ é a frequência
+do clock receptor e $f_{\mathrm{dado}}$ é a taxa de transições do sinal
+sincronizado. Os parâmetros $\tau$ e $T_0$ não constam dos arquivos Liberty
+usados no fluxo, por isso o MTBF não foi calculado numericamente.
+Qualitativamente, $t_r$ da ordem de \SI{10}{\nano\second} nos clocks especificados é muito maior que os
+valores típicos de $\tau$ (dezenas de picossegundos), e a taxa de transição
+de \sinal{req} e \sinal{ack} é baixa (duas transições a cada
+\SI{140}{\nano\second}), o que leva a um MTBF muitas ordens de grandeza
+acima da vida útil do circuito.
+
+\section{Barramento \textit{bundled-data}}
+
+O \sinal{set\_max\_delay} de \SI{14}{\nano\second} limita o atraso de cada bit
+de \sinal{payload} até os registradores do domínio B, mas a STA não sabe que
+a captura só ocorre depois da sincronização de \sinal{req}. Ela não verifica
+a propriedade que realmente importa: que o atraso do barramento seja menor
+que a latência do controle (Equação~\ref{eq:janela}). Essa propriedade é
+garantida pela máquina de estados e foi conferida na simulação; o limite de
+\SI{14}{\nano\second} apenas a torna verdadeira com folga.
+
+\section{\textit{Hold} entre domínios}
+
+A checagem de \textit{hold} entre \sinal{payload} e os registradores do
+domínio B foi desativada, pois a ferramenta a calcularia com uma relação de
+fase arbitrária entre as formas de onda declaradas. A estabilidade do dado
+na borda de captura decorre do protocolo, que mantém \sinal{payload}
+constante da subida de \sinal{req} até a descida de \sinal{ack}. A STA não
+verifica essa garantia.
+
+\section{Coerência entre bits}
+
+Os 16 bits de \sinal{payload} chegam ao domínio B com atrasos diferentes. A
+STA analisa cada caminho isoladamente e não verifica a coerência do
+conjunto. O protocolo resolve essa questão, já que nenhum bit é capturado
+enquanto o barramento pode estar mudando. Uma sincronização bit a bit, por
+outro lado, poderia capturar uma mistura de duas palavras.
+
+\section{Exceções incorretas passam em silêncio}
+
+Uma exceção ampla demais remove caminhos da análise sem nenhum aviso. Por
+isso o SDC confere a quantidade de flip-flops de cada exceção, e o script
+\sinal{report\_cdc.tcl} lista após o roteamento os caminhos que continuam
+analisados e os excluídos. Mesmo assim, apenas uma ferramenta de verificação
+CDC estrutural, indisponível na máquina virtual, comprovaria que não há
+outro cruzamento sem sincronização. A inspeção manual do RTL mostra que os
+únicos sinais que cruzam os domínios são \sinal{req}, \sinal{ack},
+\sinal{cdc\_data} e \sinal{RESET}, todos tratados.
+
+\section{Limites da simulação}
+
+A simulação RTL também não cobre essas questões: o Icarus Verilog não modela
+metastabilidade nem atrasos de fio, e mesmo a varredura de 90 relações de
+clock exercita apenas um subconjunto das fases possíveis. Os testes de
+mutação mostraram que defeitos que afetam apenas a margem física (mutantes
+M2 e M4) são invisíveis na simulação RTL.
+
+A confiança no projeto vem, portanto, da combinação de três elementos:
+arquitetura (protocolo de quatro fases, saídas de controle registradas e
+sincronizadores de dois estágios), simulação com monitores de protocolo em
+muitas relações de clock, e STA dos caminhos locais e do limite do
+barramento, com exceções auditadas após o roteamento.
