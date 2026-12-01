@@ -24,9 +24,10 @@
 	      disciplina.} Ao executar o \textit{testbench} pelo
 	      \sinal{Makefile.simulation} do exemplo da disciplina, o arquivo VCD
 	      padrão (\sinal{build/asic\_handshake.vcd}) não pôde ser criado,
-	      porque esse fluxo não cria a pasta \sinal{build/}. Com o
-	      \sinal{Makefile} do projeto, ou passando \sinal{+vcd=<arquivo>}, a
-	      simulação funciona normalmente.
+	      porque esse fluxo não cria a pasta \sinal{build/}. O padrão foi
+	      alterado para \sinal{asic\_handshake.vcd} no diretório corrente, e
+	      a simulação passou a funcionar pelos dois fluxos; o \sinal{Makefile}
+	      do projeto continua informando o caminho com \sinal{+vcd}.
 \end{itemize}
 
 \section{Conclusão}
