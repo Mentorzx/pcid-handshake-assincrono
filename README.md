@@ -8,8 +8,8 @@ ordem em `CLK_B`. Entre os dois domínios, usa um handshake REQ/ACK de quatro
 fases com dois estágios de sincronização para cada controle. O Sender mantém
 o barramento estável ao longo das quatro fases e aceita um bloco por reset.
 
-O [relatório técnico](docs/relatorio.pdf) documenta os testes e compara os
-layouts Nangate45 e Sky130HD.
+[Relatório técnico em LaTeX](docs/relatorio-latex/relatorio.pdf) e
+[versão resumida](docs/relatorio.pdf).
 
 O [enunciado do trabalho](docs/enunciado/ENGG56%20-%20Trabalho%202026-2.pdf) e o
 [guia de utilização da VM](docs/enunciado/Guia%20de%20Utiliza%C3%A7%C3%A3o.pdf)
@@ -33,6 +33,9 @@ layouts e relatórios em `build/physical/`.
 O testbench também roda pelo `Makefile.simulation` do exemplo da disciplina.
 Sem o argumento `+vcd=<arquivo>`, o VCD é gravado como `asic_handshake.vcd` no
 diretório corrente.
+
+Para recompilar o relatório, rode `latexmk -pdf relatorio.tex` em
+`docs/relatorio-latex/` com abnTeX2, siunitx e Babel para português instalados.
 
 ## Integrantes
 

@@ -1,0 +1,40 @@
+\chapter{Mapa dos entregáveis}
+\label{ap:entregaveis}
+
+A Tabela~\ref{tab:entregaveis} relaciona os entregáveis pedidos no enunciado
+aos arquivos do repositório e às seções deste relatório.
+
+\begin{table}[H]
+	\centering
+	\caption{Entregáveis do enunciado e sua localização.}
+	\label{tab:entregaveis}
+	\small
+	\begin{tabularx}{\textwidth}{LLl}
+		\toprule
+		Entregável & Arquivos & Seção \\
+		\midrule
+		Código-fonte SystemVerilog & \sinal{rtl/*.sv} & Cap.~\ref{cap:arquitetura}, Apêndice~\ref{ap:rtl} \\
+		\textit{Testbench} e arquivos de simulação & \sinal{tb/tb\_asic\_handshake.sv}, \sinal{Makefile} & Cap.~\ref{cap:verificacao} \\
+		Formas de onda e evidências & \sinal{resultados/simulacao/} & Cap.~\ref{cap:verificacao} \\
+		Scripts e \textit{Makefiles} de síntese & \sinal{Makefile}, \sinal{physical/*.mk}, \sinal{physical/*.sdc}, \sinal{physical/report\_cdc.tcl} & Caps.~\ref{cap:sintese} e~\ref{cap:fisico} \\
+		Relatórios do Yosys & \sinal{resultados/sintese/} & Cap.~\ref{cap:sintese} \\
+		Relatórios do OpenROAD & \sinal{resultados/\allowbreak fisico/\allowbreak <plataforma>/\allowbreak relatorios/} e \sinal{logs/} & Cap.~\ref{cap:fisico} \\
+		Layout final & \sinal{resultados/\allowbreak fisico/\allowbreak <plataforma>/\allowbreak 6\_final.gds} & Cap.~\ref{cap:fisico} \\
+		Relatório técnico & este documento & -- \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+\chapter{Código-fonte RTL}
+\label{ap:rtl}
+
+\lstinputlisting[language=SystemVerilog, caption={Módulo de topo \sinal{asic\_handshake}.}]{../../rtl/asic_handshake.sv}
+\lstinputlisting[language=SystemVerilog, caption={Módulo \sinal{sender}.}]{../../rtl/sender.sv}
+\lstinputlisting[language=SystemVerilog, caption={Módulo \sinal{receiver}.}]{../../rtl/receiver.sv}
+\lstinputlisting[language=SystemVerilog, caption={Sincronizador de controle \sinal{cdc\_sync}.}]{../../rtl/cdc_sync.sv}
+\lstinputlisting[language=SystemVerilog, caption={Sincronizador de reset \sinal{reset\_sync}.}]{../../rtl/reset_sync.sv}
+
+\chapter{Restrições de temporização}
+\label{ap:sdc}
+
+\lstinputlisting[language=tcl, caption={Arquivo \sinal{physical/handshake.sdc}.}]{../../physical/handshake.sdc}

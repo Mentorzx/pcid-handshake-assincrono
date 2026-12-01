@@ -1,0 +1,42 @@
+\chapter{Dificuldades e conclusão}
+\label{cap:conclusao}
+
+\section{Dificuldades encontradas}
+
+\begin{itemize}
+	\item \textbf{Nomes estáveis para as exceções do SDC.} O ORFS achata a
+	      hierarquia e o Yosys renomeia os flip-flops mapeados. Foi preciso
+	      fixar \sinal{SYNTH\_HIERARCHICAL=0} com separador \sinal{.} e
+	      escrever padrões que contam os flip-flops encontrados, para que
+	      nenhuma exceção desaparecesse sem aviso.
+	\item \textbf{Roteamento no Sky130HD.} O roteador detalhado partiu de 729
+	      violações e precisou de várias iterações até zerá-las, enquanto o
+	      Nangate45 convergiu mais rapidamente.
+	\item \textbf{Execução fora da máquina virtual.} Ao copiar o fluxo para
+	      outro ambiente Linux, foi necessário incluir o arquivo apontado pelo
+	      link simbólico do modelo RCX do Sky130HD, e o Kepler Formal exigiu
+	      as bibliotecas instaladas na máquina virtual.
+	\item \textbf{Escolha das restrições CDC.} A primeira opção natural,
+	      \sinal{set\_clock\_groups -asynchronous}, removeria da análise o
+	      barramento de dados. Foi necessário combinar exceções pontuais,
+	      \sinal{set\_max\_delay} e auditoria pós-roteamento.
+	\item \textbf{Compatibilidade com os \textit{Makefiles} do guia da
+	      disciplina.} Ao executar o \textit{testbench} pelo
+	      \sinal{Makefile.simulation} do exemplo da disciplina, o arquivo VCD
+	      padrão (\sinal{build/asic\_handshake.vcd}) não pôde ser criado,
+	      porque esse fluxo não cria a pasta \sinal{build/}. O padrão foi
+	      alterado para \sinal{asic\_handshake.vcd} no diretório corrente, e
+	      a simulação passou a funcionar pelos dois fluxos; o \sinal{Makefile}
+	      do projeto continua informando o caminho com \sinal{+vcd}.
+\end{itemize}
+
+\section{Conclusão}
+
+Os cenários de referência e a varredura confirmaram a sequência das 16
+palavras e o comportamento do reset e das interfaces nos casos exercitados.
+As duas plataformas chegaram ao GDS com zero violações do roteador detalhado,
+folgas positivas no canto típico e equivalência lógica verificada.
+
+O ponto de menor margem é o \textit{removal} do reset do Receiver no
+Nangate45, com \SI{1,5}{\pico\second} no canto analisado. Uma avaliação para
+fabricação exige análise em outros cantos e verificação física independente.

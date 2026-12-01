@@ -1,2 +1,3 @@
 /build/
+/asic_handshake.vcd
 __pycache__/
