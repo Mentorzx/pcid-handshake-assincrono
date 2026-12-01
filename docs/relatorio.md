@@ -48,6 +48,8 @@ Cada interface externa transfere uma palavra na borda de subida do seu clock qua
 | `WAIT_ACK_LOW` | Aguarda `ack_a=0`. Então avança o índice e volta a `LOAD_DATA`, ou vai a `COMPLETE` após a última palavra. |
 | `COMPLETE` | Aguarda o próximo reset com `IN_READY` baixo. |
 
+![Diagrama de estados do Sender. `i` é o índice de entrada e `t` o índice de transferência.](fsm_sender.png){width=92%}
+
 ### Receiver (`CLK_B`)
 
 | Estado | Ação e transição |
@@ -57,9 +59,11 @@ Cada interface externa transfere uma palavra na borda de subida do seu clock qua
 | `TRANSMIT` | Ativa `OUT_VALID` e seleciona a palavra indicada pelo índice de saída. Só avança em um aceite. No 16º aceite, ativa `OUT_DONE` e vai a `COMPLETE`. |
 | `COMPLETE` | Mantém `RX_DONE` e `OUT_DONE` ativos e `OUT_VALID` inativo até o reset. |
 
+![Diagrama de estados do Receiver. `r` é o índice de recepção e `o` o índice de saída.](fsm_receiver.png){width=82%}
+
 ## Reset
 
-`RESET` ativa `reset_a` e `reset_b` de forma assíncrona. Depois que `RESET` baixa, cada reset local é liberado na segunda borda de subida do seu clock. O reset reinicia os controles e os índices. O circuito preenche os bancos novamente antes de liberar a saída.
+Os resets internos `reset_a` e `reset_b` correspondem, respectivamente, aos sinais `reset_sender` e `reset_receiver` do enunciado. `RESET` ativa `reset_a` e `reset_b` de forma assíncrona. Depois que `RESET` baixa, cada reset local é liberado na segunda borda de subida do seu clock. O reset reinicia os controles e os índices. O circuito preenche os bancos novamente antes de liberar a saída.
 
 # Cruzamento de domínios e restrições
 
@@ -71,7 +75,11 @@ O arquivo `physical/handshake.sdc` declara `CLK_A` com 10 ns e `CLK_B` com 14 ns
 - O `set_false_path` da porta assíncrona `RESET` isenta os caminhos originados nessa porta. Os caminhos que se originam nos registradores de reset locais ficam fora dessa exceção.
 - Os caminhos dos 16 flip-flops de `payload` aos registradores alcançáveis em `CLK_B` têm `set_max_delay` de 14 ns com `-ignore_clock_latency`. A exceção de hold se restringe à mesma origem e ao mesmo destino, pois a janela de estabilidade vem do protocolo. O SDC verifica a presença dos dois primeiros estágios e dos 16 registradores de lançamento esperados na netlist mapeada.
 
-A análise estática de temporização (STA) verifica os caminhos locais e o limite de atraso do barramento. O hold entre domínios depende da janela de estabilidade do protocolo. A taxa de falha por metastabilidade exige uma análise separada.
+## Limites da STA em CDC
+
+A STA verifica a temporização local e limita o atraso de cada bit do barramento a 14 ns. A relação entre dado e controle vem do circuito. O Sender registra a palavra antes de subir `REQ` e a mantém até o retorno de `ACK`. O Receiver só captura após a passagem de `REQ` pelo sincronizador. Os monitores do testbench verificam a ordem do handshake e a estabilidade dos dados nos cenários simulados.
+
+Os relógios independentes impedem uma checagem de hold entre domínios com as bordas declaradas no SDC. A exceção tem escopo restrito aos caminhos do barramento. A auditoria pós-roteamento verifica a presença dos 16 caminhos de lançamento e a temporização entre os estágios dos sincronizadores. O estudo de metastabilidade e o cálculo de MTBF exigem dados de caracterização além dos modelos e dos testes usados aqui.
 
 # Verificação funcional
 
@@ -101,7 +109,25 @@ As contagens da tabela são do bloco concluído em cada execução.
 | Sincronizadores de reset, 2 instâncias | 4 | 4 |
 | **Total** | **1.735** | **565** |
 
-Cada banco usa 256 flip-flops com habilitação (`$_DFFE_PP_`). Dos demais flip-flops, 16 armazenam `payload`. O log `yosys.log` registra a recodificação *one-hot* das FSMs com seis bits de estado no Sender e quatro no Receiver. Entre as 1.170 células combinacionais, há 151 multiplexadores, 387 NAND e 369 AND.
+A netlist preserva a hierarquia. A tabela relaciona as células aos sinais RTL.
+
+| Elemento RTL | Célula genérica | Quantidade | Observação |
+| :---------------------------------- | :------------- | ---------: | :------------------------------------------------ |
+| Bancos `words` (Sender e Receiver) | `$_DFFE_PP_` | 512 | Sem reset, com habilitação de escrita |
+| `payload` | `$_DFFE_PP0P_` | 16 | Reset assíncrono para 0, carga em `LOAD_DATA` |
+| Índices `input_index` e `transfer_index` | `$_DFFE_PP0P_` | 8 | Contadores de 4 bits com habilitação |
+| Índices `receive_index` e `output_index` | `$_DFFE_PP0P_` | 8 | Contadores de 4 bits com habilitação |
+| `req`, `ack`, `rx_done`, `out_done` | `$_DFFE_PP0P_` | 4 | Saídas registradas do protocolo |
+| Estado do Sender (*one-hot*) | `$_DFF_PP0_` / `$_DFF_PP1_` | 5 / 1 | O bit de `CAPTURE` é inicializado em 1 pelo reset |
+| Estado do Receiver (*one-hot*) | `$_DFF_PP0_` / `$_DFF_PP1_` | 2 / 1 | O bit de `COMPLETE` não tem carga e foi removido |
+| Sincronizadores de `REQ` e `ACK` | `$_DFF_PP0_` | 4 | `meta` e `settled` em cada instância |
+| Sincronizadores de reset | `$_DFF_PP1_` | 4 | Inicializados em 1 pela borda de `RESET` |
+
+O Yosys implementou cada banco com flip-flops de escrita habilitada. O índice seleciona a palavra de leitura por multiplexação e decodifica a posição de escrita. As 1.170 células combinacionais incluem 151 multiplexadores, 387 NAND e 369 AND.
+
+O log registra quatro células `$alu`, uma para o incremento de cada índice. O mapeamento converte os somadores em portas simples. Na recodificação *one-hot*, o Sender fica com seis bits de estado. O Receiver começa com quatro e termina com três, após a remoção do bit de `COMPLETE`. Os sincronizadores preservam dois flip-flops em série. O SDC identifica o primeiro estágio pelos nomes `u_req.meta` e `u_ack.meta`.
+
+No Nangate45, a habilitação dos bancos usa um `MUX2_X1` na entrada de um `DFF_X1`. No Sky130HD, a célula `sky130_fd_sc_hd__edfxtp_1` incorpora a habilitação.
 
 # Implementação física
 
