@@ -1,0 +1,90 @@
+\chapter{Introdução}
+\label{cap:introducao}
+
+Sistemas integrados modernos combinam blocos que operam com clocks
+independentes: interfaces de E/S, processadores e aceleradores raramente
+compartilham a mesma frequência ou uma relação de fase fixa. A transferência
+de dados entre esses domínios, conhecida como \textit{clock-domain crossing}
+(CDC), é uma das principais fontes de falhas intermitentes em silício, pois um
+flip-flop que amostra um sinal assíncrono pode entrar em metastabilidade
+\cite{cummings2008cdc,ginosar2011metastability}.
+
+Este trabalho, proposto na disciplina ENGG56 -- Projeto de Circuitos
+Integrados Digitais \cite{enunciado2026}, consiste em projetar, descrever em SystemVerilog,
+verificar e implementar fisicamente um circuito que:
+
+\begin{enumerate}
+	\item recebe 16 palavras de 16 bits por uma interface \textit{valid/ready}
+	      síncrona a \sinal{CLK\_A};
+	\item transfere o bloco armazenado para o domínio de \sinal{CLK\_B} por um
+	      \textit{handshake} REQ/ACK de quatro fases, com sincronizadores nos
+	      sinais de controle e barramento de dados do tipo
+	      \textit{bundled-data};
+	\item disponibiliza as palavras, na mesma ordem, por uma interface
+	      \textit{valid/ready} síncrona a \sinal{CLK\_B}.
+\end{enumerate}
+
+O termo \enquote{assíncrono} refere-se à independência entre os dois clocks:
+cada bloco é síncrono em seu próprio domínio. O circuito é implementado em um
+único \textit{die}.
+
+\section{Fluxo de projeto e ferramentas}
+
+O projeto seguiu o fluxo de código aberto disponibilizado na máquina virtual
+da disciplina. A Tabela~\ref{tab:ferramentas} lista as ferramentas e versões
+usadas. Todas as etapas foram reexecutadas na máquina virtual a partir do
+repositório do projeto, e os resultados apresentados neste relatório
+correspondem a essa execução.
+
+\begin{table}[H]
+	\centering
+	\caption{Ferramentas e versões utilizadas.}
+	\label{tab:ferramentas}
+	\begin{tabular}{lll}
+		\toprule
+		Etapa                    & Ferramenta                 & Versão                  \\
+		\midrule
+		Simulação                & Icarus Verilog / GTKWave   & 12.0                    \\
+		Síntese lógica           & Yosys                      & 0.68+ (\texttt{a5af9d690}) \\
+		Implementação física     & OpenROAD (ORFS)            & 26Q4-518-gbc739caf43    \\
+		Visualização do GDS      & KLayout                    & 0.30.12                 \\
+		Equivalência formal      & Kepler Formal (ORFS)       & --                      \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\section{Organização do repositório}
+
+O código-fonte e os resultados estão organizados como mostra a
+Tabela~\ref{tab:repositorio}. O \sinal{Makefile} da raiz executa a simulação
+(\sinal{make sim}), a síntese lógica (\sinal{make synth}) e o fluxo físico
+(\sinal{make physical PLATFORM=nangate45} ou \sinal{sky130hd}).
+
+\begin{table}[H]
+	\centering
+	\caption{Organização do repositório do projeto.}
+	\label{tab:repositorio}
+	\begin{tabularx}{\textwidth}{>{\ttfamily}lL}
+		\toprule
+		\normalfont Caminho & Conteúdo \\
+		\midrule
+		rtl/          & Módulos SystemVerilog sintetizáveis (topo, Sender, Receiver e sincronizadores) \\
+		tb/           & \textit{Testbench} autoverificável \\
+		physical/     & SDC, configuração ORFS por plataforma e auditoria CDC pós-roteamento \\
+		scripts/      & Geração das figuras de formas de onda a partir do VCD \\
+		resultados/   & VCDs, logs, relatórios Yosys e OpenROAD, GDS e imagens dos layouts \\
+		docs/         & Diagrama de arquitetura, este relatório e o enunciado \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+\section{Estrutura do relatório}
+
+O Capítulo~\ref{cap:arquitetura} apresenta a arquitetura, as interfaces e as
+máquinas de estados. O Capítulo~\ref{cap:cdc} trata do protocolo de
+cruzamento, do reset e das restrições de temporização. O
+Capítulo~\ref{cap:verificacao} descreve a verificação funcional. Os
+Capítulos~\ref{cap:sintese} e~\ref{cap:fisico} apresentam a síntese lógica e a
+implementação física nas duas plataformas. O Capítulo~\ref{cap:limitacoes}
+discute as limitações da análise estática em caminhos CDC e o
+Capítulo~\ref{cap:conclusao} conclui o trabalho.

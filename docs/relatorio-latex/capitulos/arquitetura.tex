@@ -1,0 +1,236 @@
+\chapter{Arquitetura e projeto RTL}
+\label{cap:arquitetura}
+
+\section{Diagrama de blocos}
+
+A Figura~\ref{fig:blocos} mostra o módulo de topo \sinal{asic\_handshake}. O
+Sender opera em \sinal{CLK\_A}: captura as palavras da interface de entrada em
+um banco de 16 registradores de 16 bits e conduz o \textit{handshake}. O
+Receiver opera em \sinal{CLK\_B}: armazena as palavras recebidas em um segundo
+banco e as entrega à interface de saída. Os sinais \sinal{req} e \sinal{ack}
+cruzam os domínios por sincronizadores de dois estágios (\sinal{cdc\_sync}),
+e o barramento \sinal{cdc\_data} sai diretamente do registrador
+\sinal{payload} do Sender. Cada domínio tem seu próprio sincronizador de reset
+(\sinal{reset\_sync}).
+
+\begin{figure}[H]
+	\centering
+	\resizebox{\textwidth}{!}{%
+	\begin{tikzpicture}[
+		font=\small,
+		blk/.style={draw, rounded corners=3pt, align=center, minimum height=1.0cm, line width=0.8pt},
+		blkA/.style={blk, fill=blue!7, draw=blue!55!black},
+		blkB/.style={blk, fill=green!7, draw=green!45!black},
+		sig/.style={-{Stealth[length=2.2mm]}, line width=0.7pt},
+		bus/.style={-{Stealth[length=2.2mm]}, line width=1.8pt, draw=gray!70!black},
+		lbl/.style={font=\scriptsize, fill=white, inner sep=1pt}
+		]
+		% Blocos principais
+		\node[blkA, minimum width=3.6cm, minimum height=3.4cm] (snd) at (0,0)
+			{\textbf{Sender}\\[2pt]\footnotesize FSM (6 estados)\\\footnotesize índices \sinal{i}, \sinal{t}\\\footnotesize banco $16\times16$ bits\\\footnotesize registrador \sinal{payload}};
+		\node[blkB, minimum width=3.6cm, minimum height=3.4cm] (rcv) at (9.4,0)
+			{\textbf{Receiver}\\[2pt]\footnotesize FSM (4 estados)\\\footnotesize índices \sinal{r}, \sinal{o}\\\footnotesize banco $16\times16$ bits\\\footnotesize seleção da saída};
+		\node[blkB, minimum width=2.6cm] (sreq) at (4.7,1.15) {Sincronizador \sinal{req}\\\footnotesize 2 FF em \sinal{CLK\_B}};
+		\node[blkA, minimum width=2.6cm] (sack) at (4.7,-1.15) {Sincronizador \sinal{ack}\\\footnotesize 2 FF em \sinal{CLK\_A}};
+		\node[blkA, minimum width=2.6cm] (rsta) at (1.9,3.3) {\sinal{reset\_sync}\\\footnotesize 2 FF em \sinal{CLK\_A}};
+		\node[blkB, minimum width=2.6cm] (rstb) at (7.5,3.3) {\sinal{reset\_sync}\\\footnotesize 2 FF em \sinal{CLK\_B}};
+		\node (reset) at (4.7,4.6) {\sinal{RESET}};
+
+		% Controle
+		\draw[sig] (snd.east |- sreq) -- node[lbl, above] {\sinal{req}} (sreq.west);
+		\draw[sig] (sreq.east) -- node[lbl, above] {\sinal{req\_b}} (rcv.west |- sreq);
+		\draw[sig] (rcv.west |- sack) -- node[lbl, below] {\sinal{ack}} (sack.east);
+		\draw[sig] (sack.west) -- node[lbl, below] {\sinal{ack\_a}} (snd.east |- sack);
+		% Barramento
+		\draw[bus] (snd.east) -- node[lbl, above, pos=0.5] {\sinal{cdc\_data[15:0]} (\textit{bundled-data})} (rcv.west);
+		% Reset
+		\draw[sig] (reset) -| (rsta.north);
+		\draw[sig] (reset) -| (rstb.north);
+		\draw[sig] (rsta.south) -- node[lbl, right] {\sinal{reset\_a}} (rsta.south |- snd.north);
+		\draw[sig] (rstb.south) -- node[lbl, left] {\sinal{reset\_b}} (rstb.south |- rcv.north);
+		% Interfaces externas
+		\draw[bus] (-3.6,0.9) -- node[lbl, above] {\sinal{DATA\_IN}} (snd.west |- 0,0.9);
+		\draw[sig] (-3.6,0.2) -- node[lbl, above] {\sinal{IN\_VALID}} (snd.west |- 0,0.2);
+		\draw[sig] (snd.west |- 0,-0.5) -- node[lbl, above] {\sinal{IN\_READY}} (-3.6,-0.5);
+		\node[font=\footnotesize] at (-2.6,-1.5) {\sinal{CLK\_A}};
+		\draw[bus] (rcv.east |- 0,0.9) -- node[lbl, above] {\sinal{DATA\_OUT}} (13.0,0.9);
+		\draw[sig] (rcv.east |- 0,0.3) -- node[lbl, above] {\sinal{OUT\_VALID}} (13.0,0.3);
+		\draw[sig] (13.0,-0.3) -- node[lbl, above] {\sinal{OUT\_READY}} (rcv.east |- 0,-0.3);
+		\draw[sig] (rcv.east |- 0,-0.9) -- node[lbl, above] {\sinal{RX\_DONE}} (13.0,-0.9);
+		\draw[sig] (rcv.east |- 0,-1.5) -- node[lbl, above] {\sinal{OUT\_DONE}} (13.0,-1.5);
+		\node[font=\footnotesize] at (12.2,-2.2) {\sinal{CLK\_B}};
+
+		% Domínios
+		\begin{scope}[on background layer]
+			\fill[blue!3, rounded corners] (-3.7,-2.5) rectangle (3.35,4.1);
+			\fill[green!3, rounded corners] (6.05,-2.5) rectangle (13.1,4.1);
+			\node[font=\footnotesize\bfseries, blue!50!black, anchor=south west] at (-3.6,-2.45) {Domínio \sinal{CLK\_A}};
+			\node[font=\footnotesize\bfseries, green!40!black, anchor=south east] at (13.0,-2.45) {Domínio \sinal{CLK\_B}};
+		\end{scope}
+	\end{tikzpicture}}
+	\caption{Diagrama de blocos do \sinal{asic\_handshake}. Blocos azuis
+	operam em \sinal{CLK\_A} e blocos verdes em \sinal{CLK\_B}; cada
+	sincronizador pertence ao domínio que recebe o sinal.}
+	\label{fig:blocos}
+\end{figure}
+
+\section{Interfaces}
+
+A Tabela~\ref{tab:portas} lista as portas do módulo de topo. Cada interface
+externa transfere uma palavra na borda de subida do seu clock quando
+\sinal{VALID} e \sinal{READY} estão ativos simultaneamente. O reset é
+compartilhado, ativo em nível alto.
+
+\begin{table}[H]
+	\centering
+	\caption{Portas do módulo \sinal{asic\_handshake}.}
+	\label{tab:portas}
+	\begin{tabularx}{\textwidth}{>{\ttfamily}l l c L}
+		\toprule
+		\normalfont Porta & Direção & Domínio & Função \\
+		\midrule
+		CLK\_A           & Entrada & A   & Clock do Sender e da interface de entrada. \\
+		CLK\_B           & Entrada & B   & Clock do Receiver e da interface de saída. \\
+		RESET            & Entrada & A e B & Reset comum, ativo em nível alto. \\
+		DATA\_IN[15:0]   & Entrada & A   & Palavra apresentada pela fonte externa. \\
+		IN\_VALID        & Entrada & A   & \sinal{DATA\_IN} contém uma palavra válida. \\
+		IN\_READY        & Saída   & A   & Sender pronto para capturar uma palavra. \\
+		RX\_DONE         & Saída   & B   & As 16 palavras foram recebidas; permanece ativo até o reset. \\
+		OUT\_READY       & Entrada & B   & Consumidor externo pronto para receber a palavra. \\
+		DATA\_OUT[15:0]  & Saída   & B   & Palavra de saída (zero fora da janela de validade). \\
+		OUT\_VALID       & Saída   & B   & \sinal{DATA\_OUT} contém uma palavra válida. \\
+		OUT\_DONE        & Saída   & B   & A 16ª palavra foi aceita; permanece ativo até o reset. \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+O único parâmetro do projeto é a constante \sinal{LAST\_WORD = 15}, que define
+o tamanho do bloco nos dois módulos. Os índices têm 4 bits.
+
+\section{Máquinas de estados}
+
+\subsection{Sender}
+
+O Sender (Figura~\ref{fig:fsm-sender}) começa em \sinal{CAPTURE}, com
+\sinal{IN\_READY} ativo. Cada aceite grava \sinal{DATA\_IN} em
+\sinal{words[i]} e incrementa o índice de entrada \sinal{i}. O 16º aceite leva
+a \sinal{LOAD\_DATA}, que copia \sinal{words[t]} para \sinal{payload}. No ciclo
+seguinte, \sinal{ASSERT\_REQ} eleva \sinal{req}; assim, o dado está
+registrado e estável pelo menos um período de \sinal{CLK\_A} antes da subida
+do pedido. Em \sinal{WAIT\_ACK\_HIGH} o Sender espera \sinal{ack\_a} e
+desativa \sinal{req}; em \sinal{WAIT\_ACK\_LOW} espera o retorno de
+\sinal{ack\_a} a zero, avança o índice de transferência \sinal{t} e volta a
+\sinal{LOAD\_DATA}, ou vai a \sinal{COMPLETE} após a última palavra.
+\sinal{COMPLETE} mantém \sinal{IN\_READY} inativo até o próximo reset.
+
+\begin{figure}[H]
+	\centering
+	\resizebox{\textwidth}{!}{%
+	\begin{tikzpicture}[
+		font=\footnotesize, >={Stealth[length=2mm]}, node distance=1.6cm and 2.6cm,
+		st/.style={draw=blue!55!black, fill=blue!7, rounded corners=4pt, minimum width=2.9cm,
+			minimum height=0.95cm, align=center, line width=0.8pt},
+		ini/.style={st, line width=1.8pt},
+		tr/.style={->, line width=0.7pt},
+		lb/.style={font=\scriptsize, fill=white, inner sep=1.2pt, align=center}
+		]
+		\node[ini] (cap) {\textbf{\sinal{CAPTURE}}\\\sinal{IN\_READY}=1};
+		\node[st, right=of cap] (load) {\textbf{\sinal{LOAD\_DATA}}\\\sinal{payload}$\leftarrow$\sinal{words[t]}};
+		\node[st, right=of load] (areq) {\textbf{\sinal{ASSERT\_REQ}}\\\sinal{req}$\leftarrow$1};
+		\node[st, below=2.2cm of areq] (wah) {\textbf{\sinal{WAIT\_ACK\_HIGH}}\\\sinal{req}=1};
+		\node[st, below=2.2cm of load] (wal) {\textbf{\sinal{WAIT\_ACK\_LOW}}\\\sinal{req}=0};
+		\node[st, below=2.2cm of cap] (done) {\textbf{\sinal{COMPLETE}}\\aguarda reset};
+
+		\draw[tr] ($(cap.west)+(-1.0,0)$) node[left] {\sinal{RESET}} -- (cap.west);
+		\draw[tr] (cap) -- node[lb, above] {aceite, $i=15$} (load);
+		\draw[tr] (load) -- node[lb, above] {sempre} (areq);
+		\draw[tr] (areq) -- node[lb, right] {sempre} (wah);
+		\draw[tr] (wah) -- node[lb, above] {$\sinal{ack\_a}=1$\\/ $\sinal{req}\leftarrow0$} (wal);
+		\draw[tr] (wal) -- node[lb, right] {$\sinal{ack\_a}=0$, $t<15$\\/ $t\leftarrow t+1$} (load);
+		\draw[tr] (wal) -- node[lb, above] {$\sinal{ack\_a}=0$,\\$t=15$} (done);
+		\draw[tr] (cap) edge[loop above, looseness=4] node[lb, above] {aceite, $i<15$ / $i\leftarrow i+1$} (cap);
+		\draw[tr] (wah) edge[loop below, looseness=4] node[lb, below] {$\sinal{ack\_a}=0$} (wah);
+		\draw[tr] (wal) edge[loop below, looseness=4] node[lb, below] {$\sinal{ack\_a}=1$} (wal);
+		\draw[tr] (done) edge[loop below, looseness=4] node[lb, below] {sempre} (done);
+	\end{tikzpicture}}
+	\caption{Máquina de estados do Sender (\sinal{CLK\_A}). \enquote{Aceite}
+	significa $\sinal{IN\_VALID}\wedge\sinal{IN\_READY}$ na borda de
+	\sinal{CLK\_A}.}
+	\label{fig:fsm-sender}
+\end{figure}
+
+\subsection{Receiver}
+
+O Receiver (Figura~\ref{fig:fsm-receiver}) começa em
+\sinal{WAIT\_REQ\_HIGH}. Ao observar \sinal{req\_b}~=~1, grava
+\sinal{cdc\_data} em \sinal{words[r]}, ativa \sinal{ack} e passa a
+\sinal{WAIT\_REQ\_LOW}; se a palavra for a última, ativa também
+\sinal{RX\_DONE} na mesma borda. Ao observar \sinal{req\_b}~=~0, desativa
+\sinal{ack} e volta a esperar a próxima palavra, ou segue para
+\sinal{TRANSMIT} quando o banco está completo. Em \sinal{TRANSMIT},
+\sinal{OUT\_VALID} fica ativo e \sinal{DATA\_OUT} apresenta
+\sinal{words[o]}; o índice de saída \sinal{o} só avança quando
+\sinal{OUT\_READY} está ativo, o que mantém palavra e validade estáveis
+durante a espera do consumidor. O 16º aceite ativa \sinal{OUT\_DONE}.
+
+\begin{figure}[H]
+	\centering
+	\resizebox{0.92\textwidth}{!}{%
+	\begin{tikzpicture}[
+		font=\footnotesize, >={Stealth[length=2mm]},
+		st/.style={draw=green!45!black, fill=green!7, rounded corners=4pt, minimum width=3.1cm,
+			minimum height=0.95cm, align=center, line width=0.8pt},
+		ini/.style={st, line width=1.8pt},
+		tr/.style={->, line width=0.7pt},
+		lb/.style={font=\scriptsize, fill=white, inner sep=1.2pt, align=center}
+		]
+		\node[ini] (wrh) at (0,0) {\textbf{\sinal{WAIT\_REQ\_HIGH}}\\\sinal{ack}=0};
+		\node[st] (wrl) at (8,0) {\textbf{\sinal{WAIT\_REQ\_LOW}}\\\sinal{ack}=1};
+		\node[st] (tx) at (8,-3.4) {\textbf{\sinal{TRANSMIT}}\\\sinal{OUT\_VALID}=1};
+		\node[st] (done) at (0,-3.4) {\textbf{\sinal{COMPLETE}}\\\sinal{RX\_DONE}=\sinal{OUT\_DONE}=1};
+
+		\draw[tr] ($(wrh.west)+(-1.0,0)$) node[left] {\sinal{RESET}} -- (wrh.west);
+		\draw[tr] (wrh.north east) to[bend left=18] node[lb, above] {$\sinal{req\_b}=1$ / \sinal{words[r]}$\leftarrow$\sinal{cdc\_data}, \sinal{ack}$\leftarrow$1\\($r=15$: \sinal{RX\_DONE}$\leftarrow$1)} (wrl.north west);
+		\draw[tr] (wrl.south west) to[bend left=18] node[lb, below] {$\sinal{req\_b}=0$, $r<15$ / \sinal{ack}$\leftarrow$0, $r\leftarrow r+1$} (wrh.south east);
+		\draw[tr] (wrl) -- node[lb, right] {$\sinal{req\_b}=0$, $r=15$\\/ \sinal{ack}$\leftarrow$0} (tx);
+		\draw[tr] (tx) -- node[lb, above] {\sinal{OUT\_READY}, $o=15$\\/ \sinal{OUT\_DONE}$\leftarrow$1} (done);
+		\draw[tr] (wrh) edge[loop above, looseness=4] node[lb, above] {$\sinal{req\_b}=0$} (wrh);
+		\draw[tr] (wrl) edge[loop above, looseness=4] node[lb, above] {$\sinal{req\_b}=1$} (wrl);
+		\draw[tr] (tx) edge[loop below, looseness=4] node[lb, below] {\sinal{OUT\_READY}, $o<15$ / $o\leftarrow o+1$; ou espera} (tx);
+		\draw[tr] (done) edge[loop below, looseness=4] node[lb, below] {sempre} (done);
+	\end{tikzpicture}}
+	\caption{Máquina de estados do Receiver (\sinal{CLK\_B}).}
+	\label{fig:fsm-receiver}
+\end{figure}
+
+\section{Contadores e armazenamento}
+
+Os quatro índices de 4 bits funcionam como contadores com habilitação:
+\sinal{input\_index} conta as capturas, \sinal{transfer\_index} as
+transferências do Sender, \sinal{receive\_index} as recepções e
+\sinal{output\_index} as leituras externas. Cada um só avança quando a
+transferência correspondente se completa. Os bancos são vetores
+\sinal{logic [15:0] words [0:15]} escritos em processos
+\sinal{always\_ff} sem reset: o controle garante que só posições escritas no
+bloco atual sejam lidas, o que dispensa a inicialização dos 512 bits.
+
+\section{Decisões de projeto}
+
+\begin{itemize}
+	\item \textbf{Um bloco por reset.} Após concluir a saída, os dois blocos
+	      permanecem em \sinal{COMPLETE}. O enunciado exige que
+	      \sinal{RX\_DONE} e \sinal{OUT\_DONE} permaneçam ativos até o
+	      reset, o que é compatível com essa escolha.
+	\item \textbf{Ciclo de preparação antes de \sinal{req}.} O estado
+	      \sinal{ASSERT\_REQ} acrescenta um ciclo por palavra, mas garante
+	      que o barramento esteja registrado antes de o pedido sair do
+	      domínio A.
+	\item \textbf{Saídas de controle registradas.} \sinal{req} e \sinal{ack}
+	      saem diretamente de flip-flops, sem lógica combinacional antes do
+	      cruzamento, o que evita \textit{glitches} amostrados pelo
+	      sincronizador.
+	\item \textbf{Saída combinacional.} \sinal{OUT\_VALID} e
+	      \sinal{DATA\_OUT} são derivados do estado e do índice de saída por
+	      lógica combinacional (multiplexador 16:1), o que evita um ciclo de
+	      latência por palavra.
+\end{itemize}

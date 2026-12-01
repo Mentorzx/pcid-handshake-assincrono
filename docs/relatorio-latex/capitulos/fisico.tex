@@ -1,0 +1,143 @@
+\chapter{Implementação física}
+\label{cap:fisico}
+
+\section{Fluxo e configuração}
+
+A implementação física usou o OpenROAD Flow Scripts (ORFS)
+\cite{ajayi2019openroad,orfs2026docs} nas plataformas Nangate45
+\cite{nangate45} e Sky130HD \cite{sky130pdk}. O alvo
+\sinal{make physical PLATFORM=<plataforma>} chama o \sinal{Makefile} do ORFS
+com o arquivo de configuração \sinal{physical/<plataforma>.mk}, que inclui as
+definições comuns de \sinal{physical/common.mk} (Tabela~\ref{tab:config}).
+O fluxo executa síntese mapeada, \textit{floorplan}, posicionamento global e
+detalhado, síntese da árvore de clock (CTS), roteamento global e detalhado,
+extração de parasitas e finalização com geração do GDS. A equivalência lógica
+foi conferida pelo Kepler Formal após o reparo de temporização do CTS e na
+netlist final.
+
+\begin{table}[H]
+	\centering
+	\caption{Parâmetros comuns da configuração ORFS.}
+	\label{tab:config}
+	\begin{tabularx}{\textwidth}{>{\ttfamily}lL}
+		\toprule
+		\normalfont Variável & Valor e motivo \\
+		\midrule
+		CORE\_UTILIZATION     & 30\,\%: folga para CTS e reparo de temporização \\
+		CORE\_ASPECT\_RATIO   & 1 (núcleo quadrado) \\
+		CORE\_MARGIN          & \SI{5}{\micro\meter} \\
+		PLACE\_DENSITY\_LB\_ADDON & 0,15 \\
+		SYNTH\_HIERARCHICAL   & 0, com separador \sinal{.}: preserva nomes como \sinal{u\_req.meta}, usados pelo SDC \\
+		SYNTH\_REPEATABLE\_BUILD & 1: síntese determinística \\
+		POST\_FINAL\_REPORT\_TCL & \sinal{physical/report\_cdc.tcl} (auditoria CDC pós-roteamento) \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+\section{Reprodutibilidade}
+
+O fluxo completo foi reexecutado na máquina virtual da disciplina, a partir
+do repositório, com as mesmas versões de ferramentas. Nas duas plataformas,
+as métricas finais e a netlist \sinal{6\_final.v} ficaram idênticas às
+armazenadas no repositório, e o Kepler Formal concluiu que a netlist final é
+equivalente à de referência (\enquote{Circuits are IDENTICAL}).
+
+\section{Resultados comparativos}
+
+A Tabela~\ref{tab:fisico} compara as duas implementações. Todos os valores
+vêm dos relatórios \sinal{6\_report.json} e \sinal{6\_finish.rpt} do canto
+típico de cada biblioteca. As áreas excluem as células de preenchimento.
+
+\begin{table}[H]
+	\centering
+	\caption{Comparação entre as implementações Nangate45 e Sky130HD.}
+	\label{tab:fisico}
+	\small
+	\setlength{\tabcolsep}{3.5pt}
+	\begin{tabular}{lrr}
+		\toprule
+		Métrica                                         & Nangate45 & Sky130HD \\
+		\midrule
+		Dimensões do \textit{die} (\si{\micro\meter})   & $138{,}0\times138{,}0$ & $281{,}1\times281{,}1$ \\
+		Área do núcleo (\si{\micro\meter\squared})      & \num{16290.6} & \num{72958.7} \\
+		Área das células padrão (\si{\micro\meter\squared}) & \num{4975.0} & \num{25405.6} \\
+		Utilização do núcleo                            & 30,54\,\% & 34,82\,\% \\
+		Células padrão (sem preenchimento)              & \num{2236} & \num{2173} \\
+		\quad sequenciais                               & 565 & 565 \\
+		\quad combinacionais de múltiplas entradas      & \num{1194} & 466 \\
+		\quad buffers e inversores de clock             & 152 & 101 \\
+		\quad buffers de reparo de temporização         & 68 & 67 \\
+		Comprimento do roteamento (\si{\micro\meter})   & \num{24847} & \num{50637} \\
+		Violações do roteador detalhado (final)         & 0 & 0 \\
+		Pior folga de \textit{setup} (ns)               & +8,687 & +7,041 \\
+		Pior folga de \textit{hold} (ns)                & +0,0015 & +0,200 \\
+		TNS de \textit{setup} / \textit{hold} (ns)      & 0 / 0 & 0 / 0 \\
+		\textit{Skew} de clock (ns)                     & 0,004 & 0,021 \\
+		Folga do barramento CDC, limite de 14 ns (ns)   & +13,752 & +12,881 \\
+		$f_{\max}$ estimada, \sinal{CLK\_A} / \sinal{CLK\_B} (MHz) & 762 / 543 & 338 / 209 \\
+		Potência total estimada (mW)                    & 0,680 & 4,503 \\
+		\quad interna / chav. / fuga (mW)         & 0,444 / 0,150 / 0,086 & 3,504 / 1,000 / $<$0,001 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\paragraph{Área.} O Sky130HD ocupou 5,1 vezes a área de células do Nangate45.
+A diferença decorre principalmente do nó tecnológico (\SI{130}{\nano\meter}
+contra \SI{45}{\nano\meter}): os flip-flops ocupam
+\SI{16711}{\micro\meter\squared} no Sky130HD e
+\SI{2598}{\micro\meter\squared} no Nangate45. Em ambas as plataformas, as
+células sequenciais dominam a área, pelo peso dos dois bancos de
+registradores.
+
+\paragraph{Temporização.} Os dois clocks têm folga ampla de \textit{setup},
+pois o caminho combinacional mais longo (seleção 16:1 do banco e lógica de
+próximo estado) é curto em relação aos períodos de 10 e \SI{14}{\nano\second}.
+A frequência máxima estimada pelo ORFS indica margem de aproximadamente 3 a 8 vezes sobre os
+clocks especificados. O barramento CDC chega aos registradores do domínio B
+em \SI{0,22}{\nano\second} no Nangate45 e \SI{0,82}{\nano\second} no
+Sky130HD, muito abaixo do limite de \SI{14}{\nano\second} e da janela de
+\SI{38}{\nano\second} garantida pelo protocolo.
+
+\paragraph{Pior folga de \textit{hold} no Nangate45.} A menor folga de hold
+(\SI{1,5}{\pico\second}) não ocorre em um caminho de dados: é uma checagem
+de \textit{removal} entre o reset local sincronizado
+(\sinal{u\_reset\_b.second\_stage}) e o reset assíncrono de
+\sinal{u\_receiver.receive\_index[1]}. Trata-se da margem para que a
+liberação do reset não ocorra junto da borda de clock, exatamente o
+requisito que motiva o sincronizador. A folga é positiva no canto típico,
+mas pequena; uma análise em cantos rápidos poderia exigir margem adicional
+de hold no reparo de temporização (variável \sinal{HOLD\_SLACK\_MARGIN} do
+ORFS) ou a bufferização da rede de reset.
+
+\paragraph{Roteamento.} O Sky130HD precisou de cerca do dobro do comprimento
+de fio, em um \textit{die} 4,1 vezes maior. O roteador detalhado partiu de
+729 violações na primeira iteração e convergiu para zero; no Nangate45, de
+243 para zero.
+
+\paragraph{Potência.} As estimativas usam atividade padrão do OpenROAD e
+servem apenas para comparação relativa. A árvore de clock responde por
+31\,\% (Nangate45) e 40\,\% (Sky130HD) do total, e as células sequenciais
+pela maior parte do restante. A fuga é desprezível no Sky130HD e representa
+13\,\% do total no Nangate45, coerente com o nó mais avançado.
+
+\section{Layouts}
+
+A Figura~\ref{fig:layouts} mostra os layouts finais. Cada imagem ocupa a
+extensão do seu \textit{die}; o KLayout confirmou \sinal{asic\_handshake}
+como única célula de topo nos dois arquivos GDS.
+
+\begin{figure}[H]
+	\centering
+	\begin{minipage}[t]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{layout_nangate45}\\
+		\small (a) Nangate45, $138{,}0\times138{,}0$~\si{\micro\meter}
+	\end{minipage}\hfill
+	\begin{minipage}[t]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{layout_sky130hd}\\
+		\small (b) Sky130HD, $281{,}1\times281{,}1$~\si{\micro\meter}
+	\end{minipage}
+	\caption{Layouts finais após roteamento e finalização.}
+	\label{fig:layouts}
+\end{figure}
