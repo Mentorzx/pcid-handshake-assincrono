@@ -50,8 +50,10 @@ module tb_asic_handshake;
         if (clk_a_ns < 2 || clk_b_ns < 2 || clk_a_ns == clk_b_ns || phase_b_ps <= 0)
             $fatal(1, "Clock periods must be distinct and >= 2 ns, with a positive B phase offset");
 
+        // Without +vcd, write to the current directory so that flows which do
+        // not create build/ (e.g. the course Makefile.simulation) still work.
         if (!$value$plusargs("vcd=%s", vcd_file))
-            vcd_file = "build/asic_handshake.vcd";
+            vcd_file = "asic_handshake.vcd";
         $dumpfile(vcd_file);
         $dumpvars(0, tb_asic_handshake);
         $display("Clocks: A=%0d ns, B=%0d ns, B offset=%0d ps", clk_a_ns, clk_b_ns, phase_b_ps);
